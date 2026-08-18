@@ -1,0 +1,76 @@
+<!-- 
+  UNIFIED FOOTER COMPONENT
+  Include this in all pages for consistent footer styling
+  
+  Place this HTML at the end of your body tag (before closing </body>)
+-->
+
+<footer class="site-footer">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S · <a href="#" style="opacity:0.7;transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Staff Login</a></div>
+  </div>
+</footer>
+
+<style>
+  /* UNIFIED FOOTER STYLES */
+  
+  .site-footer {
+    padding: 50px 0 40px;
+    border-top: 1px solid var(--line);
+    background: var(--concrete-dark);
+    margin-top: auto;
+  }
+
+  .site-footer .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 28px;
+  }
+
+  .site-footer .brand {
+    font-family: 'Anton', sans-serif;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .site-footer .brand .dot {
+    width: 9px;
+    height: 9px;
+    background: var(--plate-yellow);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .site-footer .fine {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--concrete-mid);
+    letter-spacing: 0.05em;
+    text-align: right;
+  }
+
+  .site-footer .fine a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .site-footer .nav-inner {
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .site-footer .fine {
+      text-align: center;
+    }
+  }
+</style>

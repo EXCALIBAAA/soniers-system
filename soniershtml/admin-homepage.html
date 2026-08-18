@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Home — Sonier's Fitness Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  .wrap{padding-top:80px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);}
+
+  .appnav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  .appnav .nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--rust);border-radius:50%;display:inline-block;}
+  .admin-tag{font-family:'JetBrains Mono',monospace;font-size:0.52rem;background:var(--rust);color:var(--chalk);padding:3px 7px;letter-spacing:0.1em;margin-left:4px;}
+  .appnav .links{display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;align-items:center;white-space:nowrap;margin-left:auto;}
+  .appnav .links a{opacity:0.7;transition:opacity 0.2s;}
+  .appnav .links a.active{opacity:1;color:var(--plate-yellow);}
+  .appnav .links a:hover{opacity:1;}
+  .appnav .links a.nav-btn{border:1px solid rgba(238,231,215,0.3);padding:8px 16px;opacity:1 !important;border-radius:1px;}
+  .appnav .links a.nav-btn:hover{border-color:var(--chalk);}
+  .avatar-btn{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a362d,#1e1c17 74%);border:1px solid var(--rust);display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:0.75rem;color:var(--rust);flex-shrink:0;}
+
+  main{padding:44px 0 80px;}
+  .greet h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--chalk);}
+  .greet p{margin-top:10px;color:var(--concrete-mid);font-size:0.95rem;}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px;}
+  .kpi{background:var(--concrete-dark);padding:28px 26px;}
+  .kpi .lbl{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);}
+  .kpi .num{font-family:'Anton',sans-serif;font-size:2.2rem;color:var(--chalk);margin-top:10px;}
+  .kpi .delta{font-family:'JetBrains Mono',monospace;font-size:0.68rem;margin-top:8px;}
+  .kpi .delta.up{color:var(--plate-yellow);}
+  .kpi .delta.down{color:var(--rust);}
+
+  .panel{background:var(--concrete-dark);border:1px solid var(--line);margin-top:28px;}
+  .panel-head{padding:24px 28px;border-bottom:1px solid var(--line);}
+  .panel-head h2{font-size:1.1rem;color:var(--chalk);margin-bottom:6px;}
+  .panel-head p{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--concrete-mid);}
+  .table-panel{width:100%;border-collapse:collapse;}
+  .table-panel th,.table-panel td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);}
+  .table-panel th{font-family:'JetBrains Mono',monospace;font-size:0.64rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--concrete-mid);background:#1a1814;}
+  .table-panel td{font-size:0.9rem;color:var(--chalk);}
+  .table-panel tbody tr:hover{background:rgba(255,255,255,0.03);}
+  .table-panel .status-pill{font-family:'JetBrains Mono',monospace;font-size:0.68rem;padding:4px 10px;border:1px solid rgba(240,180,41,0.2);color:var(--plate-yellow);background:rgba(240,180,41,0.08);border-radius:4px;display:inline-block;}
+  .search-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:20px;padding:0 28px 26px;}
+  .search-row label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);}
+  .search-row input{flex:1;min-width:220px;background:#1a1814;border:1px solid var(--line);color:var(--chalk);padding:14px 16px;font-family:'Work Sans',sans-serif;font-size:0.95rem;outline:none;}
+  .search-row button{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;padding:14px 22px;border:1px solid var(--plate-yellow);background:none;color:var(--plate-yellow);cursor:pointer;transition:all 0.2s;}
+  .search-row button:hover{background:var(--plate-yellow);color:var(--concrete-dark);}
+  .form-panel{padding:24px 28px 28px;border-top:1px solid var(--line);}
+  .form-group{display:flex;flex-direction:column;gap:8px;max-width:360px;}
+  .form-group input{background:#1a1814;border:1px solid var(--line);color:var(--chalk);padding:12px 14px;font-family:'Work Sans',sans-serif;font-size:0.95rem;outline:none;}
+  .log-card{margin-top:18px;padding:20px;border:1px solid var(--line);background:#1c1a16;}
+  .log-card p{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--concrete-mid);margin-bottom:14px;}
+  .log-card button{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--plate-yellow);background:none;color:var(--plate-yellow);cursor:pointer;}
+  .log-card button:hover{background:var(--plate-yellow);color:var(--concrete-dark);}
+  .empty-row td{color:var(--concrete-mid);font-family:'JetBrains Mono',monospace;font-size:0.75rem;text-align:center;padding:24px;}
+  .status-box{margin:24px 28px 0;padding:18px;border:1px solid var(--line);background:#1a1814;color:var(--chalk);font-family:'JetBrains Mono',monospace;font-size:0.9rem;}
+
+  .section{margin-top:56px;}
+  .section-head-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;}
+  .link-more{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--plate-yellow);}
+  .link-more:hover{text-decoration:underline;}
+
+  .announce{margin-top:20px;background:var(--concrete-dark);border:1px solid var(--line);}
+  .announce-item{padding:22px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .announce-item:first-child{border-top:none;}
+  .announce-tag{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--rust);}
+  .announce-item h4{font-size:0.95rem;margin-top:8px;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:none;font-weight:500;}
+  .announce-item p{margin-top:6px;font-size:0.83rem;color:var(--concrete-mid);line-height:1.5;max-width:520px;}
+  .row-actions{display:flex;gap:8px;flex-shrink:0;}
+  .mini-btn{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);background:none;color:var(--concrete-mid);cursor:pointer;transition:all 0.2s;}
+  .mini-btn:hover{border-color:var(--chalk);color:var(--chalk);}
+  .mini-btn.danger:hover{border-color:var(--rust);color:var(--rust);}
+
+  .todo-list{margin-top:20px;background:var(--concrete-dark);border:1px solid var(--line);}
+  .todo-row{display:flex;align-items:center;gap:16px;padding:16px 26px;border-bottom:1px solid var(--line);}
+  .todo-row:last-child{border-bottom:none;}
+  .todo-dot{width:8px;height:8px;border-radius:50%;background:var(--rust);flex-shrink:0;}
+  .todo-dot.low{background:var(--plate-yellow);}
+  .todo-text{flex:1;font-size:0.88rem;color:var(--chalk);}
+  .todo-meta{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);flex-shrink:0;}
+
+  .quicklinks{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .qcard{background:var(--concrete-dark);padding:28px;transition:background 0.2s;display:block;}
+  .qcard:hover{background:#302d26;}
+  .qcard .fnum{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--rust);letter-spacing:0.1em;}
+  .qcard h3{font-size:1.05rem;margin-top:12px;color:var(--chalk);}
+  .qcard p{margin-top:8px;font-size:0.85rem;color:var(--concrete-mid);line-height:1.5;}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<nav class="appnav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S<span class="admin-tag">ADMIN</span></div>
+    <div class="links">
+      <a href="admin-homepage.html" class="active">Home</a>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-postings.html">Postings</a>
+      <a href="admin-manage-members.html">Manage Members</a>
+      <a href="admin-membership-history.html">Membership History</a>
+      <a href="admin-attendance-history.html">Attendance History</a>
+      <a href="landing.html" class="nav-btn">Log Out</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="greet">
+    <div class="eyebrow">Staff Overview</div>
+    <h1>Hey, Admin.</h1>
+    <p>Here's what's happening on the floor today and what needs your attention.</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">Active Members</div><div class="num">86</div><div class="delta up">▲ 4 this month</div></div>
+    <div class="kpi"><div class="lbl">Visits Today</div><div class="num">31</div><div class="delta up">▲ vs 24 avg</div></div>
+    <div class="kpi"><div class="lbl">Renewing This Week</div><div class="num">7</div><div class="delta down">▼ 2 lapsed last wk</div></div>
+    <div class="kpi"><div class="lbl">Revenue This Month</div><div class="num">₱24.6k</div><div class="delta up">▲ 9% vs June</div></div>
+  </div>
+
+  <div class="panel" id="pending-panel">
+    <div class="panel-head">
+      <h2>Pending Approvals</h2>
+      <p>Review new membership applicants and activate them with a new SFG member ID.</p>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="table-panel" id="pending-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Requested Plan</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="frontdesk-panel">
+    <div class="panel-head">
+      <h2>Front Desk Check-In</h2>
+      <p>Search active members by name or ID to log their check-in.</p>
+    </div>
+    <div class="search-row">
+      <label for="search-member">Search Member by Name or ID</label>
+      <input type="text" id="search-member" placeholder="e.g. Juan Dela Cruz or SFG-00142">
+      <button id="btn-search-member">Search</button>
+    </div>
+    <div class="form-panel" id="search-result"></div>
+  </div>
+
+  <div class="panel" id="attendance-panel">
+    <div class="panel-head">
+      <h2>Live Attendance History</h2>
+      <p>All member check-ins are recorded here in real time.</p>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="table-panel" id="attendance-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Name</th>
+            <th>Plan</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head-row">
+      <div class="eyebrow">Needs your attention</div>
+    </div>
+    <div class="todo-list">
+      <div class="todo-row"><div class="todo-dot"></div><div class="todo-text">3 memberships expire in the next 2 days — Anna L., Ramon T., Kim S.</div><div class="todo-meta">View in Manage Members →</div></div>
+      <div class="todo-row"><div class="todo-dot low"></div><div class="todo-text">2 new community posts awaiting review before they go public.</div><div class="todo-meta">View in Postings →</div></div>
+      <div class="todo-row"><div class="todo-dot"></div><div class="todo-text">Restroom maintenance announcement is still live — remove once fixed.</div><div class="todo-meta">Edit in Postings →</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head-row">
+      <div class="eyebrow">Live gym announcements</div>
+      <a class="link-more" href="admin-postings.html">Manage all →</a>
+    </div>
+    <div class="announce">
+      <div class="announce-item">
+        <div>
+          <div class="announce-tag">Promo</div>
+          <h4>July sign-up promo still running</h4>
+          <p>Ask the coach at the front desk — monthly plans are discounted for a limited time.</p>
+        </div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+      <div class="announce-item">
+        <div>
+          <div class="announce-tag">Notice</div>
+          <h4>Peak hours after 4PM</h4>
+          <p>The floor gets tight in the late afternoon. Come in between 10AM–2PM for more space.</p>
+        </div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+      <div class="announce-item">
+        <div>
+          <div class="announce-tag">Facility</div>
+          <h4>Women's area restroom maintenance</h4>
+          <p>Minor fixture repairs this week. Coaches on hand to help if you need anything.</p>
+        </div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quicklinks">
+    <a class="qcard" href="admin-dashboard.html"><div class="fnum">01</div><h3>Dashboard</h3><p>Revenue, visit trends, and plan breakdowns at a glance.</p></a>
+    <a class="qcard" href="admin-postings.html"><div class="fnum">02</div><h3>Postings</h3><p>Post announcements, run challenges, and moderate member shoutouts.</p></a>
+    <a class="qcard" href="admin-manage-members.html"><div class="fnum">03</div><h3>Manage Members</h3><p>Add members, edit details, and manage active status.</p></a>
+    <a class="qcard" href="admin-membership-history.html"><div class="fnum">04</div><h3>Membership History</h3><p>Every signup, renewal, plan switch, and cancellation.</p></a>
+    <a class="qcard" href="admin-attendance-history.html"><div class="fnum">05</div><h3>Attendance History</h3><p>Daily check-in logs across the whole floor.</p></a>
+  </div>
+</main>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+
+<script>
+function loadMembers() {
+  const raw = localStorage.getItem('sfg_members');
+  if (raw) return JSON.parse(raw);
+  const seed = [
+    { id: 'SFG-00142', name: 'Juan Dela Cruz', email: 'juan@email.com', mobile: '09171234567', plan: 'Monthly', status: 'active', joinDate: '2026-01-10' },
+    { id: 'SFG-00103', name: 'Mika Reyes',     email: 'mika@email.com', mobile: '09281234567', plan: 'Monthly', status: 'active', joinDate: '2026-02-05' },
+    { id: null,        name: 'John Doe',        email: 'john@email.com', mobile: '09391234567', plan: 'Monthly', status: 'pending', joinDate: '2026-08-05' }
+  ];
+  localStorage.setItem('sfg_members', JSON.stringify(seed));
+  return seed;
+}
+
+function loadAttendance() {
+  const raw = localStorage.getItem('sfg_attendance');
+  if (raw) return JSON.parse(raw);
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const d = yesterday.toISOString().split('T')[0];
+  const seed = [
+    { memberId: 'SFG-00142', name: 'Juan Dela Cruz', plan: 'Monthly', date: d, time: '09:14', type: 'member' },
+    { memberId: 'SFG-00103', name: 'Mika Reyes', plan: 'Monthly', date: d, time: '10:02', type: 'member' }
+  ];
+  localStorage.setItem('sfg_attendance', JSON.stringify(seed));
+  return seed;
+}
+
+let members = loadMembers();
+let attendance = loadAttendance();
+
+function saveMembers() { localStorage.setItem('sfg_members', JSON.stringify(members)); }
+function saveAttendance() { localStorage.setItem('sfg_attendance', JSON.stringify(attendance)); }
+
+function formatTime(date) {
+  const hr = String(date.getHours()).padStart(2, '0');
+  const min = String(date.getMinutes()).padStart(2, '0');
+  return hr + ':' + min;
+}
+
+function updateKpis() {
+  const activeCount = members.filter(m => m.status === 'active').length;
+  const today = new Date().toISOString().split('T')[0];
+  const visitsToday = attendance.filter(a => a.date === today).length;
+  document.querySelector('.kpi-grid .kpi:nth-child(1) .num').textContent = activeCount;
+  document.querySelector('.kpi-grid .kpi:nth-child(2) .num').textContent = visitsToday;
+}
+
+function renderPending() {
+  const tbody = document.querySelector('#pending-table tbody');
+  const pending = members.filter(m => m.status === 'pending');
+  if (!pending.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="4">No pending applications.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = pending.map((member, index) =>
+    `<tr>
+      <td>${member.name}</td>
+      <td>${member.email}</td>
+      <td>${member.plan}</td>
+      <td><button class="mini-btn" data-index="${index}" data-email="${member.email}">Approve</button></td>
+    </tr>`
+  ).join('');
+  tbody.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', function() {
+      const email = this.dataset.email;
+      approveMember(email);
+    });
+  });
+}
+
+function nextMemberId() {
+  const activeIds = members.filter(m => m.id).map(m => parseInt(m.id.replace('SFG-00',''), 10)).filter(n => !Number.isNaN(n));
+  const next = activeIds.length ? Math.max(...activeIds) + 1 : 101;
+  return 'SFG-' + String(next).padStart(5, '0');
+}
+
+function approveMember(email) {
+  const member = members.find(m => m.email === email && m.status === 'pending');
+  if (!member) return;
+  member.status = 'active';
+  member.id = nextMemberId();
+  saveMembers();
+  renderPending();
+  updateKpis();
+}
+
+function renderAttendance() {
+  const tbody = document.querySelector('#attendance-table tbody');
+  if (!attendance.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="5">No attendance records yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = attendance.slice().reverse().map((record, index) =>
+    `<tr>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--concrete-mid)">${attendance.length - index}</td>
+      <td>${record.date}</td>
+      <td>${record.time}</td>
+      <td>${record.name}</td>
+      <td>${record.plan}</td>
+    </tr>`
+  ).join('');
+}
+
+function renderSearchResult(member) {
+  const container = document.getElementById('search-result');
+  container.innerHTML = `
+    <div class="log-card">
+      <p>Active member found:</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
+        <div><strong>${member.name}</strong><br><span style="color:var(--concrete-mid);font-family:'JetBrains Mono',monospace;font-size:0.78rem">${member.id}</span></div>
+        <button id="btn-checkin-member">Check In</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('btn-checkin-member').addEventListener('click', function() {
+    attendance.push({
+      memberId: member.id,
+      name: member.name,
+      plan: member.plan,
+      date: new Date().toISOString().split('T')[0],
+      time: formatTime(new Date()),
+      type: 'member'
+    });
+    saveAttendance();
+    updateKpis();
+    renderAttendance();
+    container.innerHTML = '<div class="status-box">Check-in recorded for ' + member.name + '.</div>';
+  });
+}
+
+function searchMember() {
+  const query = document.getElementById('search-member').value.trim().toLowerCase();
+  const result = members.find(member => member.status === 'active' && (member.name.toLowerCase().includes(query) || (member.id && member.id.toLowerCase() === query)));
+  if (query === '') {
+    document.getElementById('search-result').innerHTML = '<div class="status-box">Enter a name or member ID to search.</div>';
+    return;
+  }
+  if (result) {
+    renderSearchResult(result);
+  } else {
+    document.getElementById('search-result').innerHTML = '<div class="status-box">No active member found for "' + query + '".</div>';
+  }
+}
+
+document.getElementById('btn-search-member').addEventListener('click', function() {
+  searchMember();
+});
+
+document.getElementById('search-member').addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    searchMember();
+  }
+});
+
+function initAdmin() {
+  updateKpis();
+  renderPending();
+  renderAttendance();
+  document.getElementById('search-result').innerHTML = '<div class="status-box">Enter a name or member ID to search.</div>';
+}
+
+window.addEventListener('DOMContentLoaded', initAdmin);
+</script>
+</body>
+</html>

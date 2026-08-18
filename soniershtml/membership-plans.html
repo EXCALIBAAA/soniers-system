@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership Plans — Sonier's Fitness Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--plate-yellow);display:inline-block;}
+
+  .appnav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  .appnav .nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--plate-yellow);border-radius:50%;display:inline-block;}
+  .appnav .links{display:flex;gap:26px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;align-items:center;white-space:nowrap;margin-left:auto;}
+  .appnav .links a{opacity:0.7;transition:opacity 0.2s;}
+  .appnav .links a.active{opacity:1;color:var(--plate-yellow);}
+  .appnav .links a:hover{opacity:1;}
+  .appnav .links a.nav-btn{border:1px solid rgba(238,231,215,0.3);padding:8px 16px;opacity:1 !important;border-radius:1px;}
+  .appnav .links a.nav-btn:hover{border-color:var(--chalk);}
+  .wrap{padding-top:80px;}
+
+  .sec-head{padding:48px 0 8px;}
+  .sec-head h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--chalk);margin-top:14px;}
+  .sec-head p{margin-top:12px;max-width:560px;color:var(--concrete-mid);line-height:1.6;}
+
+  /* current plan status */
+  .current{margin-top:36px;background:var(--concrete-dark);border:1px solid var(--line);padding:28px 32px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+  .current .plate-mini{width:74px;height:74px;border-radius:50%;border:6px solid var(--plate-yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#3a362d,#1e1c17 74%);flex-shrink:0;}
+  .current .plate-mini span{font-family:'Anton',sans-serif;font-size:1.15rem;color:var(--plate-yellow);}
+  .current-info{flex:1;min-width:200px;}
+  .current-info h3{font-size:1.1rem;color:var(--chalk);}
+  .current-info .meta{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--concrete-mid);margin-top:8px;line-height:1.8;}
+  .badge{display:inline-block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;background:rgba(240,180,41,0.12);color:var(--plate-yellow);padding:4px 10px;border:1px solid rgba(240,180,41,0.3);}
+
+  /* plate pricing / switch */
+  .section{margin-top:56px;}
+  .pricing-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:60px;padding:28px 0 12px;align-items:flex-end;}
+  .plate{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;text-align:center;background:radial-gradient(circle at 32% 28%, #3a362d, #1e1c17 74%);box-shadow: inset 0 0 0 3px rgba(238,231,215,0.07), 0 14px 30px rgba(0,0,0,0.45);flex-shrink:0;cursor:pointer;transition:box-shadow 0.2s;}
+  .plate .ring{position:absolute;border-radius:50%;border:1px dashed rgba(238,231,215,0.16);}
+  .plate.p-monthly{width:240px;height:240px;border:10px solid var(--plate-yellow);}
+  .plate.p-monthly .ring{inset:20px;}
+  .plate.selected{box-shadow: inset 0 0 0 3px rgba(238,231,215,0.07), 0 14px 30px rgba(0,0,0,0.45), 0 0 0 4px rgba(240,180,41,0.35);}
+  .plate .price{font-family:'Anton',sans-serif;color:var(--chalk);line-height:1;}
+  .plate.p-monthly .price{font-size:2.9rem;color:var(--plate-yellow);}
+  .plate .unit{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:var(--concrete-mid);margin-top:6px;text-transform:uppercase;}
+  .plate .tag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--concrete-mid);text-transform:uppercase;margin-bottom:8px;}
+  .plate-col{display:flex;flex-direction:column;align-items:center;}
+  .plate-note{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--concrete-mid);}
+  .plate-note.current-tag{color:var(--plate-yellow);}
+  .saved-note{display:none;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--plate-yellow);margin-top:8px;}
+  .saved-note.show{display:block;}
+
+  table{width:100%;border-collapse:collapse;margin-top:10px;}
+  thead th{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);}
+  thead th:not(:first-child){text-align:center;}
+  tbody td{padding:16px;border-bottom:1px solid var(--line);font-size:0.9rem;color:var(--chalk);}
+  tbody td:not(:first-child){text-align:center;font-family:'JetBrains Mono',monospace;}
+  tbody tr td:first-child{color:var(--concrete-mid);}
+  .yes{color:var(--plate-yellow);}
+  .no{color:var(--concrete-mid);opacity:0.4;}
+
+  /* billing panel */
+  .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px;}
+  @media(max-width:800px){.panel-grid{grid-template-columns:1fr;}}
+  .box{background:var(--concrete-dark);padding:30px;}
+  .box h3{font-size:1rem;color:var(--chalk);margin-bottom:18px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--concrete-mid);margin-bottom:8px;}
+  .field input{width:100%;background:rgba(238,231,215,0.04);border:1px solid var(--line);color:var(--chalk);font-family:'Work Sans',sans-serif;font-size:0.9rem;padding:11px 12px;outline:none;}
+  .field input:focus{border-color:var(--plate-yellow);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);}
+  .toggle-row:last-child{border-bottom:none;}
+  .toggle-row .lbl{font-size:0.9rem;color:var(--chalk);}
+  .toggle-row .sub{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);margin-top:4px;}
+  .switch{width:42px;height:24px;background:rgba(238,231,215,0.1);border-radius:20px;position:relative;cursor:pointer;flex-shrink:0;}
+  .switch::after{content:"";position:absolute;width:18px;height:18px;background:var(--concrete-mid);border-radius:50%;top:3px;left:3px;transition:all 0.2s;}
+  .switch.on{background:rgba(240,180,41,0.25);}
+  .switch.on::after{left:21px;background:var(--plate-yellow);}
+
+  .btn{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--chalk);display:inline-block;background:none;color:var(--chalk);cursor:pointer;transition:all 0.2s;}
+  .btn-solid{background:var(--plate-yellow);border-color:var(--plate-yellow);color:var(--concrete-dark);font-weight:700;}
+  .btn-danger{border-color:var(--rust);color:var(--rust);}
+  .btn:hover{background:var(--chalk);color:var(--concrete-dark);}
+  .btn-danger:hover{background:var(--rust);color:var(--chalk);}
+  .btn-solid:hover{background:var(--chalk);}
+
+  .actions-row{margin-top:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:32px 0;border-top:1px solid var(--line);}
+  .danger-zone .lbl{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);margin-bottom:10px;}
+
+  .faq{padding:0 0 60px;}
+  .faq-item{border-top:1px solid var(--line);padding:24px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-item h3{font-size:1rem;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:none;font-weight:500;}
+  .faq-item p{margin-top:10px;font-size:0.9rem;color:var(--concrete-mid);line-height:1.6;}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<nav class="appnav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="links">
+      <a href="homepage.html">Home</a>
+      <a href="membership-plans.html" class="active">Membership Plans</a>
+      <a href="community.html">Community</a>
+      <a href="profile.html">Profile</a>
+      <a href="attendance-history.html">Attendance</a>
+      <a href="landing.html" class="nav-btn">Log Out</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Your plan &amp; pricing</div>
+    <h1>Membership Plans</h1>
+    <p>See your current status, switch plans, and manage billing — all in one place. No sign-up fees, no lock-in contracts.</p>
+  </div>
+
+  <div class="current">
+    <div class="plate-mini"><span>500</span></div>
+    <div class="current-info">
+      <h3>Monthly Unlimited</h3>
+      <div class="meta">RENEWS · AUG 14, 2026 &nbsp;·&nbsp; ₱500 / MONTH</div>
+      <span class="badge">● Active</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Choose your plan</div>
+    <div class="pricing-grid">
+      <div class="plate-col">
+        <div class="plate p-monthly selected" data-plan="monthly" onclick="selectPlan('monthly')"><div class="ring"></div><div class="tag">Monthly</div><div class="price">₱500</div><div class="unit">unlimited visits</div></div>
+        <div class="plate-note current-tag" id="monthlyNote">● Your current plan</div>
+      </div>
+    </div>
+    <div class="saved-note" id="planNote">Plan updated — changes apply next renewal.</div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">What's included</div>
+    <table>
+      <thead>
+        <tr><th>Included</th><th>Monthly · ₱500</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Full gym floor access</td><td class="yes">✓</td></tr>
+        <tr><td>Male &amp; female sections</td><td class="yes">✓</td></tr>
+        <tr><td>Coach on the floor</td><td class="yes">✓</td></tr>
+        <tr><td>Unlimited visits</td><td class="yes">✓</td></tr>
+        <tr><td>Eligible for monthly promos</td><td class="yes">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Billing &amp; renewal</div>
+    <div class="panel-grid">
+      <div class="box">
+        <h3>Payment Method</h3>
+        <div class="field"><label>Cardholder / GCash Name</label><input type="text" value="Juan Dela Cruz"></div>
+        <div class="row2">
+          <div class="field"><label>Payment Method</label><input type="text" value="GCash"></div>
+          <div class="field"><label>Reference No.</label><input type="text" value="•••• 4471"></div>
+        </div>
+        <div class="field"><label>Promo Code</label><input type="text" placeholder="Enter promo code"></div>
+        <button class="btn btn-solid" id="saveBillingBtn">Save Billing Info</button>
+      </div>
+      <div class="box">
+        <h3>Renewal Settings</h3>
+        <div class="toggle-row">
+          <div><div class="lbl">Auto-renew monthly</div><div class="sub">Charges automatically on Aug 14</div></div>
+          <div class="switch on" id="autoRenewToggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="lbl">Renewal reminder</div><div class="sub">Get notified 3 days before renewal</div></div>
+          <div class="switch on" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="lbl">Promo notifications</div><div class="sub">Hear about monthly discounts</div></div>
+          <div class="switch" onclick="this.classList.toggle('on')"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions-row">
+    <div class="danger-zone">
+      <div class="lbl">Danger Zone</div>
+      <button class="btn btn-danger" onclick="alert('This is a prototype — cancellation isn\'t connected yet. In a live version this would confirm and end your membership at the end of the current cycle.')">Cancel Membership</button>
+    </div>
+    <a class="btn" href="profile.html">Back to Profile</a>
+  </div>
+
+  <div class="faq">
+    <div class="eyebrow">Questions</div>
+    <div class="faq-item">
+      <h3>Is there a sign-up fee?</h3>
+      <p>No. You pay ₱500 per month for unlimited visits — nothing extra on top.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are there ongoing promos?</h3>
+      <p>Yes, promos run most months on the monthly plan. Ask the coach at the front desk when you sign up.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When does my membership start?</h3>
+      <p>Your membership starts immediately after you sign up. You'll have full access to the gym floor right away.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What's the best time to train?</h3>
+      <p>10AM–2PM is quietest. After 4PM the floor fills up fast since the space is compact.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+
+<script>
+  function selectPlan(plan){
+    document.querySelectorAll('.plate').forEach(function(el){
+      el.classList.toggle('selected', el.dataset.plan === plan);
+    });
+    document.getElementById('monthlyNote').style.display = plan === 'monthly' ? 'block' : 'none';
+    const note = document.getElementById('planNote');
+    note.classList.add('show');
+    setTimeout(function(){ note.classList.remove('show'); }, 2400);
+  }
+  document.getElementById('saveBillingBtn').addEventListener('click', function(){
+    alert('Billing info saved (prototype only — not connected to a payment processor yet).');
+  });
+</script>
+</body>
+</html>

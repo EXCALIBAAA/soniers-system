@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonier's Fitness Gym — Cagayan de Oro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f;
+    --concrete-mid:#726b5e;
+    --chalk:#eee7d7;
+    --plate-yellow:#f0b429;
+    --rust:#b6402e;
+    --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;overflow-x:hidden;}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.001s !important; transition-duration:0.001s !important; scroll-behavior:auto !important;}}
+  .texture{position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.05; mix-blend-mode:overlay;
+    background-image: radial-gradient(circle at 20% 30%, #fff 0.5px, transparent 0.5px), radial-gradient(circle at 70% 60%, #fff 0.5px, transparent 0.5px), radial-gradient(circle at 40% 80%, #fff 0.5px, transparent 0.5px);
+    background-size: 3px 3px, 4px 4px, 5px 5px;}
+  a{color:inherit;text-decoration:none;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--plate-yellow);display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--plate-yellow);display:inline-block;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.01em;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  section{position:relative;z-index:2;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 28px;background:var(--concrete-dark);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.15rem;letter-spacing:0.02em;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .brand .dot{width:9px;height:9px;background:var(--plate-yellow);border-radius:50%;display:inline-block;}
+  nav .links{display:none;gap:20px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;align-items:center;margin-left:auto;}
+  nav .links a{opacity:0.75;transition:opacity 0.2s;}
+  nav .links a:hover{opacity:1;color:var(--plate-yellow);}
+  nav .links a.nav-login{opacity:1;border:1px solid var(--chalk);padding:9px 18px;margin-left:8px;}
+  nav .links a.nav-login:hover{background:var(--chalk);color:var(--concrete-dark);}
+  .nav-login-mobile{border:1px solid var(--chalk);padding:9px 18px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;margin-left:auto;}
+  .nav-login-mobile:hover{background:var(--chalk);color:var(--concrete-dark);}
+  @media(min-width:820px){nav .links{display:flex;}.nav-login-mobile{display:none;}}
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:60px;position:relative;
+    background:linear-gradient(180deg, rgba(38,36,31,0.4) 0%, rgba(38,36,31,0.75) 60%, var(--concrete-dark) 100%), url('soniers back ground.jpg') center center / cover no-repeat;
+    background-attachment:fixed;}
+  .hero-inner{max-width:1120px;margin:0 auto;padding:0 28px;width:100%;}
+  .hero h1{font-family:'Anton',sans-serif;font-size:clamp(2.8rem,9vw,6.4rem);line-height:0.92;color:var(--chalk);}
+  .hero h1 span{color:var(--plate-yellow);}
+  .hero .sub{max-width:640px;margin-top:22px;font-size:1.125rem;color:var(--chalk);line-height:1.6;font-weight:500;text-shadow:0 2px 8px rgba(0,0,0,0.55);}
+  .hero .sub b{color:var(--plate-yellow);font-weight:700;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center;}
+  .hero-visual{display:block;position:absolute;top:46%;right:2.5rem;transform:translateY(-46%);width:560px;height:340px;border:3px solid rgba(255,255,255,0.95);border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.4);background:#000;}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;display:block;}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;padding:15px 26px;border:1px solid var(--chalk);display:inline-block;transition:all 0.2s;cursor:pointer;background:none;color:var(--chalk);}
+  @media(max-width:1080px){.hero-visual{display:none;}}
+  .btn-solid{background:var(--plate-yellow);border-color:var(--plate-yellow);color:var(--concrete-dark);font-weight:700;}
+  .btn-solid:hover{background:var(--chalk);border-color:var(--chalk);}
+  .btn-ghost:hover{background:var(--chalk);color:var(--concrete-dark);}
+  .plate-badge{position:relative;width:104px;height:104px;border-radius:50%;border:6px solid var(--concrete-mid);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%, #37342c, #201e19 72%);box-shadow: inset 0 0 0 2px rgba(238,231,215,0.08), 0 8px 22px rgba(0,0,0,0.4);flex-shrink:0;}
+  .plate-badge::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(238,231,215,0.18);}
+  .plate-badge .num{font-family:'Anton',sans-serif;font-size:1.7rem;color:var(--plate-yellow);line-height:1;}
+  .plate-badge .lbl{font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.08em;color:var(--concrete-mid);margin-top:3px;text-align:center;}
+  .rating-row{display:flex;align-items:center;gap:18px;margin-top:38px;}
+  .rating-row .txt{font-size:0.85rem;color:var(--concrete-mid);max-width:260px;line-height:1.5;}
+  .rating-row .txt b{color:var(--chalk);}
+  .sec-head{padding:90px 0 44px;}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);color:var(--chalk);margin-top:14px;}
+  .sec-head p{margin-top:14px;max-width:520px;color:var(--concrete-mid);line-height:1.6;}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .feature{background:var(--concrete-dark);padding:34px 26px;transition:background 0.25s;}
+  .feature:hover{background:#302d26;}
+  .feature .fnum{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--plate-yellow);letter-spacing:0.1em;}
+  .feature h3{font-size:1.15rem;margin-top:14px;color:var(--chalk);}
+  .feature p{margin-top:10px;font-size:0.9rem;color:var(--concrete-mid);line-height:1.55;}
+  .pricing-grid{display:flex;flex-wrap:wrap;gap:56px;padding:20px 0 100px;align-items:flex-end;}
+  .plate{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;text-align:center;background:radial-gradient(circle at 32% 28%, #3a362d, #1e1c17 74%);box-shadow: inset 0 0 0 3px rgba(238,231,215,0.07), 0 14px 30px rgba(0,0,0,0.45);flex-shrink:0;}
+  .plate .ring{position:absolute;border-radius:50%;border:1px dashed rgba(238,231,215,0.16);}
+  .plate.p-monthly{width:280px;height:280px;border:10px solid var(--plate-yellow);}
+  .plate.p-monthly .ring{inset:22px;}
+  .plate .price{font-family:'Anton',sans-serif;color:var(--chalk);line-height:1;}
+  .plate.p-monthly .price{font-size:3.4rem;color:var(--plate-yellow);}
+  .plate .unit{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--concrete-mid);margin-top:6px;text-transform:uppercase;}
+  .plate .tag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;color:var(--concrete-mid);text-transform:uppercase;margin-bottom:10px;}
+  .pricing-note{max-width:280px;font-size:0.9rem;color:var(--concrete-mid);line-height:1.6;align-self:center;}
+  .pricing-note b{color:var(--chalk);}
+  .crowd{padding:0 0 100px;}
+  .crowd-bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:0;}
+  .cbar{flex:1;background:var(--concrete-mid);position:relative;transition:background 0.2s;}
+  .cbar.low{background:var(--plate-yellow);opacity:0.85;}
+  .cbar.peak{background:var(--rust);}
+  .crowd-labels{display:flex;gap:6px;margin-top:10px;}
+  .crowd-labels span{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--concrete-mid);}
+  .crowd-legend{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;}
+  .crowd-legend div{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--concrete-mid);text-transform:uppercase;letter-spacing:0.06em;}
+  .swatch{width:12px;height:12px;flex-shrink:0;}
+  .reviews{padding:0 0 100px;}
+  .review-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .review{background:var(--concrete-dark);padding:30px 26px;display:flex;flex-direction:column;gap:16px;}
+  .review .stars{color:var(--plate-yellow);font-family:'JetBrains Mono',monospace;font-size:0.85rem;letter-spacing:2px;}
+  .review p{font-size:0.92rem;line-height:1.6;color:var(--chalk);opacity:0.9;}
+  .review .who{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;color:var(--concrete-mid);text-transform:uppercase;margin-top:auto;}
+  .location{padding:0 0 110px;}
+  .loc-box{border:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:0;}
+  @media(min-width:760px){.loc-box{grid-template-columns:1.1fr 0.9fr;}}
+  .loc-info{padding:40px;display:flex;flex-direction:column;gap:22px;justify-content:center;}
+  .loc-info .addr{font-size:1.15rem;color:var(--chalk);line-height:1.5;font-family:'Oswald',sans-serif;text-transform:none;}
+  .loc-info .meta{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--concrete-mid);line-height:1.9;}
+  .loc-map{min-height:260px;background:linear-gradient(rgba(38,36,31,0.55), rgba(38,36,31,0.75)), repeating-linear-gradient(0deg, #302d26 0, #302d26 1px, transparent 1px, transparent 40px), repeating-linear-gradient(90deg, #302d26 0, #302d26 1px, transparent 1px, transparent 40px);
+    background-color:#1e1c17;display:flex;align-items:center;justify-content:center;position:relative;}
+  .pin{width:16px;height:16px;background:var(--rust);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 0 6px rgba(182,64,46,0.18);}
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+  ::selection{background:var(--plate-yellow);color:var(--concrete-dark);}
+</style>
+</head>
+<body>
+<div class="texture"></div>
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="links">
+      <a href="#facilities">Facilities</a>
+      <a href="#pricing-sec">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+      <a class="nav-login" href="login.html">Log In</a>
+    </div>
+    <a class="nav-login-mobile" href="login.html">Log In</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Cagayan de Oro · Hayes St</div>
+    <h1>TRAIN HARD.<br> OR <span>GO HOME.</span></h1>
+    <p class="sub">Sonier's Fitness Gym is a budget, no-nonsense strength gym built for people starting out — and for the ones chasing a career in fitness. <b>Real equipment. Real coaching. Real prices.</b></p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="prices.html">See Pricing</a>
+      <a class="btn btn-ghost" href="login.html">Member Log In</a>
+    </div>
+    <div class="rating-row">
+      <div class="plate-badge">
+        <div class="num">4.7</div>
+        <div class="lbl">19 REVIEWS</div>
+      </div>
+      <div class="txt">Rated by lifters who've actually trained here — <b>well-maintained, coached, and CCTV-monitored.</b></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="powerlifter.jpg" alt="Powerlifter lifting weights">
+  </div>
+</section>
+
+<section id="facilities" class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">What's on the floor</div>
+    <h2>Built for training,<br>not for show.</h2>
+    <p>Small space, no wasted square footage. Everything here earns its spot on the floor.</p>
+  </div>
+  <div class="features">
+    <div class="feature"><div class="fnum">01 / SPACE</div><h3>Male &amp; Female Areas</h3><p>Separate training sections for men and women — the women's area is compact but fully equipped.</p></div>
+    <div class="feature"><div class="fnum">02 / SAFETY</div><h3>CCTV Monitored</h3><p>The whole floor is under camera coverage, with a first-aid kit on hand at all times.</p></div>
+    <div class="feature"><div class="fnum">03 / EQUIPMENT</div><h3>Standards-Grade Machines</h3><p>Equipment that passes gym standards — quality machines despite the budget price tag.</p></div>
+    <div class="feature"><div class="fnum">04 / COACHING</div><h3>Friendly, Hands-On Coach</h3><p>An accommodating coach and a proactive owner who actively builds camaraderie on the floor.</p></div>
+  </div>
+</section>
+
+<section id="pricing-sec" class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Load it up</div>
+    <h2>Membership Plans.</h2>
+    <p>Join as a Monthly member and get unlimited access. <a href="prices.html" style="color:var(--plate-yellow);text-decoration:underline;">See full pricing details →</a></p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plate p-monthly"><div class="ring"></div><div class="tag">Monthly</div><div class="price">₱500</div><div class="unit">unlimited visits</div></div>
+    <div class="pricing-note">Promos run most months — <b>ask the coach at the door</b> before you commit to a plan.</div>
+  </div>
+</section>
+
+<section class="wrap crowd">
+  <div class="sec-head"><div class="eyebrow">Timing your session</div><h2>When to show up.</h2><p>The floor is small, so timing matters more than it would at a bigger gym.</p></div>
+  <div class="crowd-bars">
+    <div class="cbar" style="height:30%"></div><div class="cbar" style="height:25%"></div><div class="cbar low" style="height:18%"></div><div class="cbar low" style="height:15%"></div><div class="cbar low" style="height:16%"></div><div class="cbar low" style="height:20%"></div><div class="cbar" style="height:38%"></div><div class="cbar" style="height:55%"></div><div class="cbar peak" style="height:92%"></div><div class="cbar peak" style="height:100%"></div><div class="cbar peak" style="height:88%"></div><div class="cbar" style="height:60%"></div>
+  </div>
+  <div class="crowd-labels"><span>8A</span><span>9A</span><span>10A</span><span>11A</span><span>12P</span><span>1P</span><span>2P</span><span>3P</span><span>4P</span><span>5P</span><span>6P</span><span>7P</span></div>
+  <div class="crowd-legend">
+    <div><span class="swatch" style="background:var(--plate-yellow)"></span>Quietest — 10AM–2PM</div>
+    <div><span class="swatch" style="background:var(--concrete-mid)"></span>Moderate</div>
+    <div><span class="swatch" style="background:var(--rust)"></span>Peak — after 4PM</div>
+  </div>
+</section>
+
+<section id="reviews" class="wrap reviews">
+  <div class="sec-head"><div class="eyebrow">From the floor</div><h2>What members say.</h2></div>
+  <div class="review-track">
+    <div class="review"><div class="stars">★★★★★</div><p>Great for beginners or anyone building a career in fitness. Well-kept space, supportive owner, and a coach who actually pays attention.</p><div class="who">Google Review</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>Budget-friendly with genuinely solid machines. The space is tight, so weekday afternoons after 4PM get crowded fast.</p><div class="who">Google Review</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>Equipment is in good shape for the price you pay — hard to beat the value on this side of the city.</p><div class="who">Google Review</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>Great budget gym with a lot of equipment packed into the space.</p><div class="who">Google Review</div></div>
+  </div>
+</section>
+
+<section id="location" class="wrap location">
+  <div class="sec-head"><div class="eyebrow">Find the floor</div><h2>Hayes St, Cagayan de Oro</h2></div>
+  <div class="loc-box">
+    <div class="loc-info">
+      <div class="addr">FMG3+6XV, Hayes St,<br>Cagayan de Oro City,<br>9000 Misamis Oriental</div>
+      <div class="meta">BEST HOURS · 10AM – 2PM<br>MONTHLY · ₱500 / MONTH</div>
+      <a class="btn btn-solid" style="align-self:flex-start" href="https://www.google.com/maps/place/Sonier's+Fitness+Gym/@8.4824997,124.6576762,17z/data=!3m1!4b1!4m6!3m5!1s0x32fff33632daa129:0x4ba559f28d716f65!8m2!3d8.4824944!4d124.6602511!16s%2Fg%2F11k57yv9g3" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+    <div class="loc-map"><div class="pin"></div></div>
+  </div>
+</section>
+
+</footer>
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+</body>
+</html>

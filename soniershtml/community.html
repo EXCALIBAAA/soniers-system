@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community — Sonier's Fitness Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);}
+
+  .appnav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  .appnav .nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--plate-yellow);border-radius:50%;display:inline-block;}
+  .appnav .links{display:flex;gap:26px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;align-items:center;margin-left:auto;}
+  .appnav .links a{opacity:0.7;transition:opacity 0.2s;white-space:nowrap;}
+  .appnav .links a.active{opacity:1;color:var(--plate-yellow);}
+  .appnav .links a:hover{opacity:1;}
+  .appnav .links a.nav-btn{border:1px solid rgba(238,231,215,0.3);padding:8px 16px;opacity:1 !important;border-radius:1px;}
+  .appnav .links a.nav-btn:hover{border-color:var(--chalk);}
+  .wrap{padding-top:80px;}
+
+  .sec-head{padding:48px 0 8px;}
+  .sec-head h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--chalk);margin-top:14px;}
+  .sec-head p{margin-top:12px;max-width:520px;color:var(--concrete-mid);line-height:1.6;}
+
+  .challenge{margin-top:36px;background:var(--concrete-dark);border:1px solid var(--line);padding:30px 32px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;}
+  .challenge .plate-mini{width:80px;height:80px;border-radius:50%;border:6px solid var(--rust);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#3a362d,#1e1c17 74%);flex-shrink:0;}
+  .challenge .plate-mini span{font-family:'Anton',sans-serif;font-size:1.4rem;color:var(--rust);}
+  .challenge-info{flex:1;min-width:220px;}
+  .challenge-info h3{font-size:1.15rem;color:var(--chalk);}
+  .challenge-info p{margin-top:8px;font-size:0.88rem;color:var(--concrete-mid);line-height:1.55;}
+  .challenge-meta{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--rust);letter-spacing:0.06em;text-transform:uppercase;margin-top:8px;}
+
+  .section{margin-top:56px;}
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px;}
+  .post{background:var(--concrete-dark);padding:26px;display:flex;flex-direction:column;gap:12px;}
+  .post-head{display:flex;align-items:center;gap:12px;}
+  .post-avatar{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#3a362d,#1e1c17 74%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:0.75rem;color:var(--plate-yellow);flex-shrink:0;}
+  .post-name{font-size:0.85rem;color:var(--chalk);font-weight:600;}
+  .post-time{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--concrete-mid);}
+  .post p{font-size:0.88rem;color:var(--concrete-mid);line-height:1.6;}
+  .post-tag{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--plate-yellow);}
+
+  .leaderboard{margin-top:20px;background:var(--concrete-dark);border:1px solid var(--line);}
+  .lb-row{display:flex;align-items:center;gap:18px;padding:16px 26px;border-bottom:1px solid var(--line);}
+  .lb-row:last-child{border-bottom:none;}
+  .lb-rank{font-family:'Anton',sans-serif;font-size:1.1rem;color:var(--concrete-mid);width:26px;flex-shrink:0;}
+  .lb-row:nth-child(1) .lb-rank{color:var(--plate-yellow);}
+  .lb-name{flex:1;font-size:0.9rem;color:var(--chalk);}
+  .lb-visits{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--concrete-mid);}
+
+  .events{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px;}
+  .event{background:var(--concrete-dark);padding:26px;}
+  .event-date{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--rust);}
+  .event h3{font-size:1rem;margin-top:10px;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:none;font-weight:500;}
+  .event p{margin-top:8px;font-size:0.85rem;color:var(--concrete-mid);line-height:1.5;}
+
+  .compose{margin-top:20px;background:var(--concrete-dark);border:1px solid var(--line);padding:24px 26px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;}
+  .compose textarea{flex:1;min-width:200px;background:rgba(238,231,215,0.04);border:1px solid var(--line);color:var(--chalk);font-family:'Work Sans',sans-serif;font-size:0.9rem;padding:12px 14px;outline:none;resize:none;height:44px;}
+  .compose textarea:focus{border-color:var(--plate-yellow);}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--plate-yellow);background:var(--plate-yellow);color:var(--concrete-dark);font-weight:700;cursor:pointer;flex-shrink:0;}
+  .btn:hover{background:var(--chalk);border-color:var(--chalk);}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<nav class="appnav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="links">
+      <a href="homepage.html">Home</a>
+      <a href="membership-plans.html">Membership Plans</a>
+      <a href="community.html" class="active">Community</a>
+      <a href="profile.html">Profile</a>
+      <a href="attendance-history.html">Attendance</a>
+      <a href="landing.html" class="nav-btn">Log Out</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">The floor talks back</div>
+    <h1>Community</h1>
+    <p>Shoutouts, monthly challenges, and what's happening around Sonier's this week.</p>
+  </div>
+
+  <div class="challenge">
+    <div class="plate-mini"><span>31</span></div>
+    <div class="challenge-info">
+      <h3>July Challenge — Most Visits Wins</h3>
+      <p>Log the most visits this month and get your next month free. Standings update daily at the front desk board.</p>
+      <div class="challenge-meta">Ends July 31 · 12 members joined</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Share something</div>
+    <div class="compose">
+      <textarea placeholder="Share a PR, a tip, or how your session went…"></textarea>
+      <button class="btn" onclick="alert('This is a prototype — posting isn\'t connected yet.')">Post</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Recent shoutouts</div>
+    <div class="board">
+      <div class="post">
+        <div class="post-head"><div class="post-avatar">MR</div><div><div class="post-name">Mika R.</div><div class="post-time">Today · 11:40 AM</div></div></div>
+        <div class="post-tag">PR</div>
+        <p>Finally hit a bodyweight squat for 10 reps. The 10AM crowd cheered me on, love this gym.</p>
+      </div>
+      <div class="post">
+        <div class="post-head"><div class="post-avatar">JD</div><div><div class="post-name">Juan D.</div><div class="post-time">Yesterday · 6:15 PM</div></div></div>
+        <div class="post-tag">Tip</div>
+        <p>Reminder: after 4PM gets packed. Come earlier if you want the squat rack free.</p>
+      </div>
+      <div class="post">
+        <div class="post-head"><div class="post-avatar">AL</div><div><div class="post-name">Anna L.</div><div class="post-time">2 days ago</div></div></div>
+        <div class="post-tag">Shoutout</div>
+        <p>Coach helped me fix my deadlift form today — huge difference. Appreciate the patience!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">July leaderboard</div>
+    <div class="leaderboard">
+      <div class="lb-row"><div class="lb-rank">1</div><div class="lb-name">Anna L.</div><div class="lb-visits">22 visits</div></div>
+      <div class="lb-row"><div class="lb-rank">2</div><div class="lb-name">Mika R.</div><div class="lb-visits">19 visits</div></div>
+      <div class="lb-row"><div class="lb-rank">3</div><div class="lb-name">Juan D. (you)</div><div class="lb-visits">12 visits</div></div>
+      <div class="lb-row"><div class="lb-rank">4</div><div class="lb-name">Ramon T.</div><div class="lb-visits">10 visits</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">Upcoming</div>
+    <div class="events">
+      <div class="event"><div class="event-date">JUL 20 · SAT</div><h3>Free Form-Check Saturday</h3><p>Coach reviews lifting form for anyone who drops by, no sign-up needed.</p></div>
+      <div class="event"><div class="event-date">JUL 26 · FRI</div><h3>Monthly Weigh-In</h3><p>Optional weigh-in and progress photos for members tracking body composition.</p></div>
+      <div class="event"><div class="event-date">AUG 1 · SAT</div><h3>New Challenge Kickoff</h3><p>August's community challenge gets announced on the board and here.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+</body>
+</html>

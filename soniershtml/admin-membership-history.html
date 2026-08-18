@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership History — Sonier's Fitness Gym Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  .wrap{padding-top:80px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);}
+
+  .appnav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  .appnav .nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--rust);border-radius:50%;display:inline-block;}
+  .admin-tag{font-family:'JetBrains Mono',monospace;font-size:0.52rem;background:var(--rust);color:var(--chalk);padding:3px 7px;letter-spacing:0.1em;margin-left:4px;}
+  .appnav .links{display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;align-items:center;white-space:nowrap;margin-left:auto;}
+  .appnav .links a{opacity:0.7;transition:opacity 0.2s;}
+  .appnav .links a.active{opacity:1;color:var(--plate-yellow);}
+  .appnav .links a:hover{opacity:1;}
+  .appnav .links a.nav-btn{border:1px solid rgba(238,231,215,0.3);padding:8px 16px;opacity:1 !important;border-radius:1px;}
+  .appnav .links a.nav-btn:hover{border-color:var(--chalk);}
+
+  .sec-head{padding:44px 0 8px;}
+  .sec-head h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--chalk);margin-top:14px;}
+  .sec-head p{margin-top:12px;max-width:560px;color:var(--concrete-mid);line-height:1.6;}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px;}
+  .kpi{background:var(--concrete-dark);padding:26px 26px;}
+  .kpi .lbl{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);}
+  .kpi .num{font-family:'Anton',sans-serif;font-size:2rem;color:var(--chalk);margin-top:10px;}
+
+  .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:36px;justify-content:space-between;}
+  .search-filters{display:flex;gap:10px;flex-wrap:wrap;flex:1;}
+  .search-box{position:relative;flex:1;min-width:220px;max-width:300px;}
+  .search-box input{width:100%;background:rgba(238,231,215,0.04);border:1px solid var(--line);color:var(--chalk);font-family:'Work Sans',sans-serif;font-size:0.88rem;padding:11px 14px;outline:none;}
+  .search-box input:focus{border-color:var(--plate-yellow);}
+  select.filter-select,input.filter-date{background:rgba(238,231,215,0.04);border:1px solid var(--line);color:var(--chalk);font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:11px 12px;outline:none;text-transform:uppercase;letter-spacing:0.04em;}
+  select.filter-select:focus,input.filter-date:focus{border-color:var(--plate-yellow);}
+
+  .data-table-wrap{margin-top:20px;border:1px solid var(--line);overflow-x:auto;}
+  table.data{width:100%;border-collapse:collapse;min-width:760px;}
+  table.data thead th{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(238,231,215,0.02);white-space:nowrap;}
+  table.data tbody td{padding:15px 18px;border-bottom:1px solid var(--line);font-size:0.86rem;color:var(--chalk);white-space:nowrap;}
+  table.data tbody tr:last-child td{border-bottom:none;}
+  table.data tbody tr:hover{background:rgba(238,231,215,0.02);}
+
+  .action-tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.04em;padding:4px 9px;border:1px solid var(--line);display:inline-block;}
+  .action-tag.new{color:var(--plate-yellow);border-color:rgba(240,180,41,0.3);}
+  .action-tag.renew{color:var(--chalk);border-color:var(--line);}
+  .action-tag.switch{color:var(--concrete-mid);border-color:var(--line);}
+  .action-tag.cancel{color:var(--rust);border-color:rgba(182,64,46,0.3);}
+
+  .table-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--concrete-mid);flex-wrap:wrap;gap:10px;}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<nav class="appnav">
+  <div class="nav-inner">
+  <div class="brand"><span class="dot"></span>SONIER'S<span class="admin-tag">ADMIN</span></div>
+  <div class="links">
+    <a href="admin-homepage.html">Home</a>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-postings.html">Postings</a>
+    <a href="admin-manage-members.html">Manage Members</a>
+    <a href="admin-membership-history.html" class="active">Membership History</a>
+    <a href="admin-attendance-history.html">Attendance History</a>
+    <a href="landing.html" class="nav-btn">Log Out</a>
+  </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Billing &amp; plan log</div>
+    <h1>Membership History</h1>
+    <p>Every sign-up, renewal, plan switch, and cancellation across all members — a full paper trail for billing questions.</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">Transactions This Month</div><div class="num">58</div></div>
+    <div class="kpi"><div class="lbl">New Sign-Ups</div><div class="num">4</div></div>
+    <div class="kpi"><div class="lbl">Renewals</div><div class="num">47</div></div>
+    <div class="kpi"><div class="lbl">Cancellations</div><div class="num">3</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-filters">
+      <div class="search-box"><input type="text" id="histSearch" placeholder="Search by member name or ID…" oninput="filterHistory()"></div>
+      <select class="filter-select" id="actionFilter" onchange="filterHistory()">
+        <option value="">All Actions</option>
+        <option value="Sign-Up">Sign-Up</option>
+        <option value="Renewal">Renewal</option>
+        <option value="Plan Switch">Plan Switch</option>
+        <option value="Cancellation">Cancellation</option>
+      </select>
+      <input class="filter-date" type="text" id="dateFilter" placeholder="Filter by month e.g. JUL 2026" oninput="filterHistory()">
+    </div>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data" id="historyTable">
+      <thead>
+        <tr><th>Date</th><th>Member</th><th>Action</th><th>Plan</th><th>Amount</th><th>Payment</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Jul 27, 2026</td><td>Mika Reyes (SFG-00103)</td><td><span class="action-tag renew">Renewal</span></td><td>Monthly Unlimited</td><td>₱500</td><td>GCash</td></tr>
+        <tr><td>Jul 27, 2026</td><td>Paolo Garcia (SFG-00189)</td><td><span class="action-tag new">Sign-Up</span></td><td>Monthly</td><td>₱500</td><td>Cash</td></tr>
+        <tr><td>Jul 26, 2026</td><td>Anna Lopez (SFG-00098)</td><td><span class="action-tag switch">Plan Switch</span></td><td>Monthly</td><td>₱500</td><td>GCash</td></tr>
+        <tr><td>Jul 26, 2026</td><td>Ramon Torres (SFG-00071)</td><td><span class="action-tag cancel">Cancellation</span></td><td>Monthly Unlimited</td><td>—</td><td>—</td></tr>
+        <tr><td>Jul 25, 2026</td><td>Kim Santos (SFG-00156)</td><td><span class="action-tag cancel">Cancellation</span></td><td>Monthly Unlimited</td><td>—</td><td>—</td></tr>
+        <tr><td>Jul 24, 2026</td><td>Bea Villanueva (SFG-00204)</td><td><span class="action-tag renew">Renewal</span></td><td>Monthly Unlimited</td><td>₱500</td><td>Cash</td></tr>
+        <tr><td>Jul 22, 2026</td><td>Kevin Uy (SFG-00061)</td><td><span class="action-tag new">Sign-Up</span></td><td>Monthly</td><td>₱500</td><td>Cash</td></tr>
+        <tr><td>Jul 14, 2026</td><td>Juan Dela Cruz (SFG-00142)</td><td><span class="action-tag renew">Renewal</span></td><td>Monthly Unlimited</td><td>₱500</td><td>GCash</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-foot"><span>Showing 8 of 58 transactions this month</span><span>Prototype data — connect to database for live records</span></div>
+</div>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+
+<script>
+  function filterHistory(){
+    const q = document.getElementById('histSearch').value.toLowerCase();
+    const action = document.getElementById('actionFilter').value;
+    const dateQ = document.getElementById('dateFilter').value.toLowerCase();
+    document.querySelectorAll('#historyTable tbody tr').forEach(function(row){
+      const member = row.children[1].textContent.toLowerCase();
+      const rowAction = row.children[2].textContent.trim();
+      const rowDate = row.children[0].textContent.toLowerCase();
+      const matchesQ = !q || member.includes(q);
+      const matchesAction = !action || rowAction === action;
+      const matchesDate = !dateQ || rowDate.includes(dateQ);
+      row.style.display = (matchesQ && matchesAction && matchesDate) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — Sonier's Fitness Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);}
+
+  .appnav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  .appnav .nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--plate-yellow);border-radius:50%;display:inline-block;}
+  .appnav .links{display:flex;gap:26px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;align-items:center;margin-left:auto;}
+  .appnav .links a{opacity:0.7;transition:opacity 0.2s;white-space:nowrap;}
+  .appnav .links a.active{opacity:1;color:var(--plate-yellow);}
+  .appnav .links a:hover{opacity:1;}
+  .appnav .links a.nav-btn{border:1px solid rgba(238,231,215,0.3);padding:8px 16px;opacity:1 !important;border-radius:1px;}
+  .appnav .links a.nav-btn:hover{border-color:var(--chalk);}
+
+  main.wrap{padding:80px 28px 60px;}
+
+  /* ── APPLY FORM (State A) ── */
+  #view-apply{display:none;}
+  .apply-panel{border:1px solid var(--line);background:var(--concrete-dark);padding:44px;}
+  .apply-panel h2{font-size:1.8rem;color:var(--chalk);margin-top:12px;}
+  .apply-panel p{margin-top:10px;color:var(--concrete-mid);font-size:0.9rem;max-width:480px;line-height:1.55;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+  @media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
+  .form-group{display:flex;flex-direction:column;gap:6px;}
+  .form-group.full{grid-column:1/-1;}
+  .form-group label{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--concrete-mid);}
+  .form-group input,.form-group select{background:#1a1814;border:1px solid var(--line);color:var(--chalk);padding:12px 14px;font-family:'Work Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;}
+  .form-group input:focus,.form-group select:focus{border-color:var(--plate-yellow);}
+  .form-group select option{background:#1a1814;}
+  .btn-apply{margin-top:24px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;padding:14px 32px;background:var(--plate-yellow);border:none;color:var(--concrete-dark);font-weight:700;cursor:pointer;transition:background 0.2s;}
+  .btn-apply:hover{background:var(--chalk);}
+  .form-error{margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--rust);display:none;}
+
+  /* ── PENDING (State B) ── */
+  #view-pending{display:none;}
+  .pending-panel{border:1px solid rgba(240,180,41,0.25);background:#1f1e19;padding:48px;text-align:center;margin-top:40px;}
+  .pending-icon{font-size:2.4rem;margin-bottom:16px;}
+  .pending-panel h2{font-size:1.6rem;color:var(--plate-yellow);}
+  .pending-panel p{margin-top:12px;color:var(--concrete-mid);line-height:1.6;max-width:420px;margin-left:auto;margin-right:auto;}
+  .pending-meta{margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--concrete-mid);letter-spacing:0.08em;}
+  .btn-logout-pending{margin-top:28px;display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;padding:10px 22px;border:1px solid var(--line);color:var(--concrete-mid);cursor:pointer;background:none;transition:all 0.2s;}
+  .btn-logout-pending:hover{border-color:var(--chalk);color:var(--chalk);}
+
+  /* ── ACTIVE (State C) ── */
+  #view-active{display:none;}
+  .greet h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--chalk);}
+  .greet p{margin-top:10px;color:var(--concrete-mid);font-size:0.95rem;}
+
+  .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px;}
+  @media(max-width:800px){.grid{grid-template-columns:1fr;}}
+
+  .status-card{background:var(--concrete-dark);padding:32px;display:flex;gap:26px;align-items:center;}
+  .status-plate{width:96px;height:96px;border-radius:50%;border:8px solid var(--plate-yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#3a362d,#1e1c17 74%);flex-shrink:0;}
+  .status-plate .p1{font-family:'Anton',sans-serif;font-size:1.5rem;color:var(--plate-yellow);}
+  .status-plate .p2{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--concrete-mid);margin-top:2px;}
+  .status-info h3{font-size:1.2rem;color:var(--chalk);}
+  .status-info .meta{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--concrete-mid);margin-top:8px;line-height:1.8;}
+  .status-info .badge{display:inline-block;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;background:rgba(240,180,41,0.12);color:var(--plate-yellow);padding:4px 10px;border:1px solid rgba(240,180,41,0.3);}
+
+  .stats{background:var(--concrete-dark);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .stat .num{font-family:'Anton',sans-serif;font-size:2.1rem;color:var(--chalk);}
+  .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--concrete-mid);margin-top:6px;}
+
+  /* Attendance toggle button */
+  .att-toggle-bar{margin-top:28px;display:flex;align-items:center;gap:14px;}
+  .btn-att-toggle{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;padding:11px 22px;background:none;border:1px solid var(--plate-yellow);color:var(--plate-yellow);cursor:pointer;transition:all 0.2s;}
+  .btn-att-toggle:hover{background:var(--plate-yellow);color:var(--concrete-dark);}
+
+  /* Attendance panel */
+  #att-panel{display:none;margin-top:16px;border:1px solid var(--line);}
+  .att-panel-head{padding:18px 24px;border-bottom:1px solid var(--line);}
+  .att-panel-head h3{font-size:1rem;color:var(--chalk);}
+  .data-table{width:100%;border-collapse:collapse;}
+  .data-table th{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--concrete-mid);padding:12px 24px;text-align:left;border-bottom:1px solid var(--line);background:#1a1814;}
+  .data-table td{padding:14px 24px;font-size:0.88rem;border-bottom:1px solid var(--line);color:var(--chalk);}
+  .data-table tr:last-child td{border-bottom:none;}
+  .data-table tbody tr:hover{background:rgba(255,255,255,0.02);}
+  .empty-row td{color:var(--concrete-mid);font-family:'JetBrains Mono',monospace;font-size:0.7rem;text-align:center;padding:24px;}
+
+  .announce{margin-top:1px;background:var(--concrete-dark);border:1px solid var(--line);border-top:none;padding:0;}
+  .announce-head{padding:22px 32px 0;}
+  .announce-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .announce-item{padding:24px 32px 32px;border-top:1px solid var(--line);}
+  .announce-tag{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--rust);}
+  .announce-item h4{font-size:1rem;margin-top:10px;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:none;font-weight:500;}
+  .announce-item p{margin-top:8px;font-size:0.85rem;color:var(--concrete-mid);line-height:1.55;}
+
+  .quicklinks{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .qcard{background:var(--concrete-dark);padding:28px;transition:background 0.2s;display:block;}
+  .qcard:hover{background:#302d26;}
+  .qcard .fnum{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--plate-yellow);letter-spacing:0.1em;}
+  .qcard h3{font-size:1.05rem;margin-top:12px;color:var(--chalk);}
+  .qcard p{margin-top:8px;font-size:0.85rem;color:var(--concrete-mid);line-height:1.5;}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<nav class="appnav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="links" id="nav-links">
+      <a href="homepage.html" class="active">Home</a>
+      <a href="membership-plans.html">Membership Plans</a>
+      <a href="community.html">Community</a>
+      <a href="profile.html">Profile</a>
+      <a href="attendance-history.html">Attendance</a>
+      <a href="#" id="nav-logout" class="nav-btn">Log Out</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ═══ STATE A: APPLY FORM ═══ -->
+  <div id="view-apply">
+    <div class="apply-panel">
+      <div class="eyebrow">New Member</div>
+      <h2>Apply for Membership</h2>
+      <p>Fill out the form below and submit your application. An admin will review and approve your membership.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="a-name">Full Name</label>
+          <input type="text" id="a-name" placeholder="e.g. Juan Dela Cruz">
+        </div>
+        <div class="form-group">
+          <label for="a-email">Email Address</label>
+          <input type="email" id="a-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label for="a-mobile">Mobile Number</label>
+          <input type="tel" id="a-mobile" placeholder="09XX XXX XXXX">
+        </div>
+        <div class="form-group">
+          <label for="a-plan">Membership Plan</label>
+          <select id="a-plan">
+            <option value="">Select a plan</option>
+            <option value="Monthly">Monthly — ₱500/mo</option>
+          </select>
+        </div>
+      </div>
+      <p class="form-error" id="apply-error">Please fill in all fields.</p>
+      <button class="btn-apply" id="btn-submit-apply">Submit Application</button>
+    </div>
+  </div>
+
+  <!-- ═══ STATE B: PENDING ═══ -->
+  <div id="view-pending">
+    <div class="pending-panel">
+      <div class="pending-icon">⏳</div>
+      <h2>Application Pending</h2>
+      <p>Your membership application has been submitted and is awaiting admin approval. Check back soon.</p>
+      <div class="pending-meta" id="pending-meta-info"></div>
+      <button class="btn-logout-pending" id="btn-pending-logout">Log Out</button>
+    </div>
+  </div>
+
+  <!-- ═══ STATE C: ACTIVE MEMBER ═══ -->
+  <div id="view-active">
+    <div class="greet">
+      <div class="eyebrow">Welcome back</div>
+      <h1 id="active-greeting">Hey, Member.</h1>
+      <p>Here's where your membership stands and what's new on the floor this month.</p>
+    </div>
+
+    <div class="att-toggle-bar">
+      <button class="btn-att-toggle" id="btn-att-toggle">My Attendance History</button>
+    </div>
+
+    <div id="att-panel">
+      <div class="att-panel-head">
+        <h3>My Check-In History</h3>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Plan</th>
+          </tr>
+        </thead>
+        <tbody id="att-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:28px;">
+      <div class="status-card">
+        <div class="status-plate"><div class="p1" id="sc-plan-price">500</div><div class="p2" id="sc-plan-label">MONTHLY</div></div>
+        <div class="status-info">
+          <h3>Membership Active</h3>
+          <div class="meta" id="sc-meta">PLAN · MONTHLY UNLIMITED<br>MEMBER ID · SFG-XXXXX</div>
+          <span class="badge">● Active</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="sc-visits">0</div><div class="lbl">Visits this month</div></div>
+        <div class="stat"><div class="num">4.7</div><div class="lbl">Gym rating</div></div>
+        <div class="stat"><div class="num">10–2</div><div class="lbl">Best hours today</div></div>
+        <div class="stat"><div class="num">₱500</div><div class="lbl">Monthly rate</div></div>
+      </div>
+    </div>
+
+    <div class="announce">
+      <div class="announce-head"><div class="eyebrow">Gym announcements</div></div>
+      <div class="announce-list">
+        <div class="announce-item">
+          <div class="announce-tag">Promo</div>
+          <h4>July sign-up promo still running</h4>
+          <p>Ask the coach at the front desk — monthly plans are discounted for a limited time.</p>
+        </div>
+        <div class="announce-item">
+          <div class="announce-tag">Notice</div>
+          <h4>Peak hours after 4PM</h4>
+          <p>The floor gets tight in the late afternoon. Come in between 10AM–2PM for more space.</p>
+        </div>
+        <div class="announce-item">
+          <div class="announce-tag">Facility</div>
+          <h4>Women's area restroom maintenance</h4>
+          <p>Minor fixture repairs this week. Coaches on hand to help if you need anything.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quicklinks">
+      <a class="qcard" href="membership-plans.html"><div class="fnum">01</div><h3>Membership Plans</h3><p>Check rates, switch plans, or update your billing details.</p></a>
+      <a class="qcard" href="community.html"><div class="fnum">02</div><h3>Community</h3><p>Shoutouts, challenges, and what's happening on the floor.</p></a>
+      <a class="qcard" href="profile.html"><div class="fnum">03</div><h3>My Profile</h3><p>Update your contact details and see your membership info.</p></a>
+      <a class="qcard" href="attendance-history.html"><div class="fnum">04</div><h3>Attendance History</h3><p>See your past check-ins and visit streaks.</p></a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA STORE — seed + localStorage persistence
+// ══════════════════════════════════════════════
+function loadMembers() {
+  const raw = localStorage.getItem('sfg_members');
+  if (raw) return JSON.parse(raw);
+  // Seed data
+  const seed = [
+    { id: 'SFG-00142', name: 'Juan Dela Cruz', email: 'juan@email.com', mobile: '09171234567', plan: 'Monthly', status: 'active', joinDate: '2026-01-10' },
+    { id: 'SFG-00103', name: 'Mika Reyes',     email: 'mika@email.com', mobile: '09281234567', plan: 'Monthly', status: 'active', joinDate: '2026-02-05' },
+    { id: null,        name: 'John Doe',        email: 'john@email.com', mobile: '09391234567', plan: 'Monthly', status: 'pending', joinDate: '2026-08-05' }
+  ];
+  localStorage.setItem('sfg_members', JSON.stringify(seed));
+  return seed;
+}
+
+function loadAttendance() {
+  const raw = localStorage.getItem('sfg_attendance');
+  if (raw) return JSON.parse(raw);
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const d = yesterday.toISOString().split('T')[0];
+  const seed = [
+    { memberId: 'SFG-00142', name: 'Juan Dela Cruz', plan: 'Monthly',  date: d, time: '09:14', type: 'member' },
+    { memberId: 'SFG-00103', name: 'Mika Reyes', plan: 'Monthly', date: d, time: '10:02', type: 'member' }
+  ];
+  localStorage.setItem('sfg_attendance', JSON.stringify(seed));
+  return seed;
+}
+
+let members   = loadMembers();
+let attendance = loadAttendance();
+
+function saveMembers()   { localStorage.setItem('sfg_members',    JSON.stringify(members)); }
+function saveAttendance(){ localStorage.setItem('sfg_attendance', JSON.stringify(attendance)); }
+
+// ══════════════════════════════════════════════
+//  SESSION
+// ══════════════════════════════════════════════
+function getSession() {
+  const raw = localStorage.getItem('sfg_member_session');
+  return raw ? JSON.parse(raw) : null;
+}
+function setSession(member) {
+  localStorage.setItem('sfg_member_session', JSON.stringify({ email: member.email }));
+}
+function clearSession() {
+  localStorage.removeItem('sfg_member_session');
+}
+
+// ══════════════════════════════════════════════
+//  VIEW ROUTER
+// ══════════════════════════════════════════════
+function showView(id) {
+  ['view-apply','view-pending','view-active'].forEach(v => {
+    document.getElementById(v).style.display = 'none';
+  });
+  document.getElementById(id).style.display = 'block';
+}
+
+function renderActive(member) {
+  document.getElementById('active-greeting').textContent = 'Hey, ' + member.name.split(' ')[0] + '.';
+  document.getElementById('sc-plan-price').textContent  = '500';
+  document.getElementById('sc-plan-label').textContent  = 'MONTHLY';
+  document.getElementById('sc-meta').innerHTML =
+    'PLAN · ' + member.plan.toUpperCase() + '<br>MEMBER ID · ' + member.id;
+
+  // visit count this month
+  const now = new Date();
+  const ym  = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  const visits = attendance.filter(a => a.memberId === member.id && a.date.startsWith(ym)).length;
+  document.getElementById('sc-visits').textContent = visits;
+}
+
+function renderAttendance(member) {
+  const tbody = document.getElementById('att-tbody');
+  const rows  = attendance.filter(a => a.memberId === member.id);
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="4">No check-ins recorded yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.slice().reverse().map((r, i) =>
+    `<tr>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--concrete-mid)">${rows.length - i}</td>
+      <td>${r.date}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">${r.time}</td>
+      <td><span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;background:rgba(240,180,41,0.1);color:var(--plate-yellow);padding:3px 8px;border:1px solid rgba(240,180,41,0.25)">${r.plan}</span></td>
+    </tr>`
+  ).join('');
+}
+
+function init() {
+  const session = getSession();
+
+  if (!session) {
+    showView('view-apply');
+    return;
+  }
+
+  const member = members.find(m => m.email === session.email);
+
+  if (!member) {
+    clearSession();
+    showView('view-apply');
+    return;
+  }
+
+  if (member.status === 'pending') {
+    document.getElementById('pending-meta-info').textContent =
+      'SUBMITTED BY · ' + member.name.toUpperCase() + '  ·  PLAN · ' + member.plan.toUpperCase();
+    showView('view-pending');
+    return;
+  }
+
+  if (member.status === 'active') {
+    renderActive(member);
+    renderAttendance(member);
+    showView('view-active');
+  }
+}
+
+// ══════════════════════════════════════════════
+//  EVENTS
+// ══════════════════════════════════════════════
+document.getElementById('btn-submit-apply').addEventListener('click', function() {
+  const name   = document.getElementById('a-name').value.trim();
+  const email  = document.getElementById('a-email').value.trim();
+  const mobile = document.getElementById('a-mobile').value.trim();
+  const plan   = document.getElementById('a-plan').value;
+  const errEl  = document.getElementById('apply-error');
+
+  if (!name || !email || !mobile || !plan) {
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  // Check duplicate email
+  if (members.find(m => m.email === email)) {
+    errEl.textContent = 'An application with this email already exists.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const newMember = { id: null, name, email, mobile, plan, status: 'pending', joinDate: new Date().toISOString().split('T')[0] };
+  members.push(newMember);
+  saveMembers();
+  setSession(newMember);
+
+  document.getElementById('pending-meta-info').textContent =
+    'SUBMITTED BY · ' + name.toUpperCase() + '  ·  PLAN · ' + plan.toUpperCase();
+  showView('view-pending');
+});
+
+document.getElementById('btn-pending-logout').addEventListener('click', function() {
+  clearSession();
+  showView('view-apply');
+});
+
+document.getElementById('nav-logout').addEventListener('click', function(e) {
+  e.preventDefault();
+  clearSession();
+  window.location.href = 'landing.html';
+});
+
+document.getElementById('btn-att-toggle').addEventListener('click', function() {
+  const panel = document.getElementById('att-panel');
+  const open  = panel.style.display === 'block';
+  panel.style.display = open ? 'none' : 'block';
+  this.textContent = open ? 'My Attendance History' : 'Hide Attendance History';
+  if (!open) {
+    const session = getSession();
+    const member  = members.find(m => m.email === session.email);
+    renderAttendance(member);
+  }
+});
+
+// ── bootstrap
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postings — Sonier's Fitness Gym Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  .wrap{padding-top:80px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);}
+
+  .appnav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  .appnav .nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--rust);border-radius:50%;display:inline-block;}
+  .admin-tag{font-family:'JetBrains Mono',monospace;font-size:0.52rem;background:var(--rust);color:var(--chalk);padding:3px 7px;letter-spacing:0.1em;margin-left:4px;}
+  .appnav .links{display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;align-items:center;white-space:nowrap;margin-left:auto;}
+  .appnav .links a{opacity:0.7;transition:opacity 0.2s;}
+  .appnav .links a.active{opacity:1;color:var(--plate-yellow);}
+  .appnav .links a:hover{opacity:1;}
+  .appnav .links a.nav-btn{border:1px solid rgba(238,231,215,0.3);padding:8px 16px;opacity:1 !important;border-radius:1px;}
+  .appnav .links a.nav-btn:hover{border-color:var(--chalk);}
+
+  .sec-head{padding:44px 0 8px;}
+  .sec-head h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--chalk);margin-top:14px;}
+  .sec-head p{margin-top:12px;max-width:560px;color:var(--concrete-mid);line-height:1.6;}
+
+  .section{margin-top:52px;}
+  .section-head-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--plate-yellow);background:var(--plate-yellow);color:var(--concrete-dark);font-weight:700;cursor:pointer;flex-shrink:0;}
+  .btn:hover{background:var(--chalk);border-color:var(--chalk);}
+  .btn-outline{background:none;border:1px solid var(--chalk);color:var(--chalk);}
+  .btn-outline:hover{background:var(--chalk);color:var(--concrete-dark);}
+
+  .compose-panel{margin-top:20px;background:var(--concrete-dark);border:1px solid var(--line);padding:26px 28px;display:none;}
+  .compose-panel.show{display:block;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--concrete-mid);margin-bottom:8px;}
+  .field input,.field select,.field textarea{width:100%;background:rgba(238,231,215,0.04);border:1px solid var(--line);color:var(--chalk);font-family:'Work Sans',sans-serif;font-size:0.9rem;padding:11px 12px;outline:none;}
+  .field textarea{resize:vertical;min-height:70px;font-family:'Work Sans',sans-serif;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--plate-yellow);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:600px){.row2{grid-template-columns:1fr;}}
+  .form-actions{display:flex;gap:12px;margin-top:6px;}
+
+  .announce{margin-top:20px;background:var(--concrete-dark);border:1px solid var(--line);}
+  .announce-item{padding:22px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .announce-item:first-child{border-top:none;}
+  .announce-tag{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--rust);}
+  .announce-item h4{font-size:0.95rem;margin-top:8px;color:var(--chalk);font-family:'Oswald',sans-serif;text-transform:none;font-weight:500;}
+  .announce-item p{margin-top:6px;font-size:0.83rem;color:var(--concrete-mid);line-height:1.5;max-width:560px;}
+  .row-actions{display:flex;gap:8px;flex-shrink:0;}
+  .mini-btn{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);background:none;color:var(--concrete-mid);cursor:pointer;transition:all 0.2s;}
+  .mini-btn:hover{border-color:var(--chalk);color:var(--chalk);}
+  .mini-btn.danger:hover{border-color:var(--rust);color:var(--rust);}
+  .mini-btn.approve:hover{border-color:var(--plate-yellow);color:var(--plate-yellow);}
+
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px;}
+  .post{background:var(--concrete-dark);padding:24px;display:flex;flex-direction:column;gap:12px;}
+  .post.pending{box-shadow:inset 0 0 0 1px rgba(240,180,41,0.4);}
+  .post-head{display:flex;align-items:center;gap:12px;}
+  .post-avatar{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#3a362d,#1e1c17 74%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:0.72rem;color:var(--plate-yellow);flex-shrink:0;}
+  .post-name{font-size:0.83rem;color:var(--chalk);font-weight:600;}
+  .post-time{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--concrete-mid);}
+  .post p{font-size:0.85rem;color:var(--concrete-mid);line-height:1.55;}
+  .post-tag{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--plate-yellow);}
+  .post-tag.wait{color:var(--rust);}
+  .post-actions{display:flex;gap:8px;margin-top:auto;}
+
+  .challenge{margin-top:20px;background:var(--concrete-dark);border:1px solid var(--line);padding:26px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+  .plate-mini{width:70px;height:70px;border-radius:50%;border:6px solid var(--rust);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#3a362d,#1e1c17 74%);flex-shrink:0;}
+  .plate-mini span{font-family:'Anton',sans-serif;font-size:1.2rem;color:var(--rust);}
+  .challenge-info{flex:1;min-width:200px;}
+  .challenge-info h3{font-size:1.05rem;color:var(--chalk);}
+  .challenge-info p{margin-top:6px;font-size:0.85rem;color:var(--concrete-mid);line-height:1.5;}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<nav class="appnav">
+  <div class="nav-inner">
+  <div class="brand"><span class="dot"></span>SONIER'S<span class="admin-tag">ADMIN</span></div>
+  <div class="links">
+    <a href="admin-homepage.html">Home</a>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-postings.html" class="active">Postings</a>
+    <a href="admin-manage-members.html">Manage Members</a>
+    <a href="admin-membership-history.html">Membership History</a>
+    <a href="admin-attendance-history.html">Attendance History</a>
+    <a href="landing.html" class="nav-btn">Log Out</a>
+  </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Community &amp; announcements</div>
+    <h1>Postings</h1>
+    <p>Manage what members see on the Homepage and Community pages — announcements, the monthly challenge, events, and shoutouts.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head-row">
+      <div class="eyebrow">Gym announcements</div>
+      <button class="btn" onclick="document.getElementById('announceForm').classList.toggle('show')">+ New Announcement</button>
+    </div>
+
+    <div class="compose-panel" id="announceForm">
+      <div class="row2">
+        <div class="field"><label>Tag</label><select><option>Promo</option><option>Notice</option><option>Facility</option></select></div>
+        <div class="field"><label>Title</label><input type="text" placeholder="e.g. August sign-up promo"></div>
+      </div>
+      <div class="field"><label>Details</label><textarea placeholder="What should members know?"></textarea></div>
+      <div class="form-actions">
+        <button class="btn" onclick="alert('Prototype only — this would publish the announcement to the member Homepage.'); document.getElementById('announceForm').classList.remove('show')">Publish</button>
+        <button class="btn btn-outline" onclick="document.getElementById('announceForm').classList.remove('show')">Cancel</button>
+      </div>
+    </div>
+
+    <div class="announce">
+      <div class="announce-item">
+        <div><div class="announce-tag">Promo</div><h4>July sign-up promo still running</h4><p>Ask the coach at the front desk — monthly plans are discounted for a limited time.</p></div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+      <div class="announce-item">
+        <div><div class="announce-tag">Notice</div><h4>Peak hours after 4PM</h4><p>The floor gets tight in the late afternoon. Come in between 10AM–2PM for more space.</p></div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+      <div class="announce-item">
+        <div><div class="announce-tag">Facility</div><h4>Women's area restroom maintenance</h4><p>Minor fixture repairs this week. Coaches on hand to help if you need anything.</p></div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head-row">
+      <div class="eyebrow">Monthly challenge</div>
+      <button class="btn btn-outline" onclick="alert('Prototype only — this would let you edit or start a new monthly challenge.')">Edit Challenge</button>
+    </div>
+    <div class="challenge">
+      <div class="plate-mini"><span>31</span></div>
+      <div class="challenge-info">
+        <h3>July Challenge — Most Visits Wins</h3>
+        <p>Log the most visits this month and get your next month free. 12 members joined · ends July 31.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head-row">
+      <div class="eyebrow">Upcoming events</div>
+      <button class="btn btn-outline" onclick="document.getElementById('eventForm').classList.toggle('show')">+ New Event</button>
+    </div>
+    <div class="compose-panel" id="eventForm">
+      <div class="row2">
+        <div class="field"><label>Date</label><input type="text" placeholder="e.g. AUG 1 · SAT"></div>
+        <div class="field"><label>Title</label><input type="text" placeholder="e.g. New Challenge Kickoff"></div>
+      </div>
+      <div class="field"><label>Details</label><textarea placeholder="What's happening?"></textarea></div>
+      <div class="form-actions">
+        <button class="btn" onclick="alert('Prototype only — this would add the event to the Community page.'); document.getElementById('eventForm').classList.remove('show')">Add Event</button>
+        <button class="btn btn-outline" onclick="document.getElementById('eventForm').classList.remove('show')">Cancel</button>
+      </div>
+    </div>
+    <div class="announce">
+      <div class="announce-item">
+        <div><div class="announce-tag">Jul 20 · Sat</div><h4>Free Form-Check Saturday</h4><p>Coach reviews lifting form for anyone who drops by, no sign-up needed.</p></div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+      <div class="announce-item">
+        <div><div class="announce-tag">Jul 26 · Fri</div><h4>Monthly Weigh-In</h4><p>Optional weigh-in and progress photos for members tracking body composition.</p></div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+      <div class="announce-item">
+        <div><div class="announce-tag">Aug 1 · Sat</div><h4>New Challenge Kickoff</h4><p>August's community challenge gets announced on the board.</p></div>
+        <div class="row-actions"><button class="mini-btn">Edit</button><button class="mini-btn danger">Remove</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head-row">
+      <div class="eyebrow">Member shoutouts — moderation</div>
+    </div>
+    <div class="board">
+      <div class="post pending">
+        <div class="post-head"><div class="post-avatar">PG</div><div><div class="post-name">Paolo G.</div><div class="post-time">Today · 8:52 AM</div></div></div>
+        <div class="post-tag wait">Pending review</div>
+        <p>Anyone free to spot bench press around 5PM today? First time going heavy.</p>
+        <div class="post-actions"><button class="mini-btn approve">Approve</button><button class="mini-btn danger">Reject</button></div>
+      </div>
+      <div class="post pending">
+        <div class="post-head"><div class="post-avatar">KS</div><div><div class="post-name">Kim S.</div><div class="post-time">Today · 7:30 AM</div></div></div>
+        <div class="post-tag wait">Pending review</div>
+        <p>Loved the new playlist this week, way better energy for morning sessions!</p>
+        <div class="post-actions"><button class="mini-btn approve">Approve</button><button class="mini-btn danger">Reject</button></div>
+      </div>
+      <div class="post">
+        <div class="post-head"><div class="post-avatar">MR</div><div><div class="post-name">Mika R.</div><div class="post-time">Yesterday · 11:40 AM</div></div></div>
+        <div class="post-tag">Published</div>
+        <p>Finally hit a bodyweight squat for 10 reps. The 10AM crowd cheered me on, love this gym.</p>
+        <div class="post-actions"><button class="mini-btn danger">Take down</button></div>
+      </div>
+      <div class="post">
+        <div class="post-head"><div class="post-avatar">JD</div><div><div class="post-name">Juan D.</div><div class="post-time">2 days ago</div></div></div>
+        <div class="post-tag">Published</div>
+        <p>Reminder: after 4PM gets packed. Come earlier if you want the squat rack free.</p>
+        <div class="post-actions"><button class="mini-btn danger">Take down</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+</body>
+</html>

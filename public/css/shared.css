@@ -1,0 +1,171 @@
+/* =========================================================
+   shared.css — loaded by all 12 views
+   Contains: CSS custom properties, resets, base typography,
+   shared components (.wrap, .eyebrow, .btn variants, .brand,
+   footer, ::selection, .texture, .bg-plates, .bg-plate)
+   ========================================================= */
+
+/* --- Custom Properties --- */
+:root {
+  --concrete-dark: #26241f;
+  --concrete-mid: #726b5e;
+  --chalk: #eee7d7;
+  --plate-yellow: #f0b429;
+  --rust: #b6402e;
+  --line: rgba(238, 231, 215, 0.14);
+}
+
+/* --- Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Base --- */
+body {
+  background: var(--concrete-dark);
+  color: var(--chalk);
+  font-family: 'Work Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* --- Layout --- */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* --- Eyebrow label (base — no ::before pseudo-element) --- */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--plate-yellow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- Buttons --- */
+.btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 15px 26px;
+  border: 1px solid var(--chalk);
+  display: inline-block;
+  transition: all 0.2s;
+  cursor: pointer;
+  background: none;
+  color: var(--chalk);
+}
+
+.btn-solid {
+  background: var(--plate-yellow);
+  border-color: var(--plate-yellow);
+  color: var(--concrete-dark);
+  font-weight: 700;
+}
+
+.btn-solid:hover {
+  background: var(--chalk);
+  border-color: var(--chalk);
+}
+
+.btn-ghost:hover {
+  background: var(--chalk);
+  color: var(--concrete-dark);
+}
+
+.btn-outline {
+  border: 1px solid var(--chalk);
+  background: none;
+  color: var(--chalk);
+}
+
+.btn-outline:hover {
+  background: var(--chalk);
+  color: var(--concrete-dark);
+}
+
+.btn-danger {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.btn-danger:hover {
+  background: var(--rust);
+  color: var(--chalk);
+}
+
+/* --- Brand --- */
+.brand {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* --- Footer --- */
+footer {
+  padding: 50px 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+/* --- Selection --- */
+::selection {
+  background: var(--plate-yellow);
+  color: var(--concrete-dark);
+}
+
+/* --- Decorative backgrounds (used by landing & login) --- */
+.texture {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 0.5px, transparent 0.5px),
+    radial-gradient(circle at 70% 60%, #fff 0.5px, transparent 0.5px),
+    radial-gradient(circle at 40% 80%, #fff 0.5px, transparent 0.5px);
+  background-size: 3px 3px, 4px 4px, 5px 5px;
+}
+
+.bg-plates {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-plate {
+  position: absolute;
+  border-radius: 50%;
+  border: 10px solid rgba(238, 231, 215, 0.04);
+  opacity: 0.6;
+}

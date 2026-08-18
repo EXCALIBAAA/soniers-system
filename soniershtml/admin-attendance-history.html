@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance History — Sonier's Fitness Gym Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  .wrap{padding-top:80px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);}
+
+  .appnav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  .appnav .nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.05rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--rust);border-radius:50%;display:inline-block;}
+  .admin-tag{font-family:'JetBrains Mono',monospace;font-size:0.52rem;background:var(--rust);color:var(--chalk);padding:3px 7px;letter-spacing:0.1em;margin-left:4px;}
+  .appnav .links{display:flex;gap:22px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;align-items:center;white-space:nowrap;margin-left:auto;}
+  .appnav .links a{opacity:0.7;transition:opacity 0.2s;}
+  .appnav .links a.active{opacity:1;color:var(--plate-yellow);}
+  .appnav .links a:hover{opacity:1;}
+  .appnav .links a.nav-btn{border:1px solid rgba(238,231,215,0.3);padding:8px 16px;opacity:1 !important;border-radius:1px;}
+  .appnav .links a.nav-btn:hover{border-color:var(--chalk);}
+
+  .sec-head{padding:44px 0 8px;}
+  .sec-head h1{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--chalk);margin-top:14px;}
+  .sec-head p{margin-top:12px;max-width:560px;color:var(--concrete-mid);line-height:1.6;}
+
+  .section{margin-top:36px;}
+  .split{display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px;}
+  @media(max-width:820px){.split{grid-template-columns:1fr;}}
+  .box{background:var(--concrete-dark);padding:28px 30px;}
+  .box h3{font-size:0.95rem;color:var(--chalk);margin-bottom:6px;font-family:'Oswald',sans-serif;text-transform:none;font-weight:500;}
+  .box .sub{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);margin-bottom:18px;}
+
+  .crowd-bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:10px;border-bottom:1px solid var(--line);}
+  .cbar{flex:1;background:var(--concrete-mid);}
+  .cbar.low{background:var(--plate-yellow);opacity:0.85;}
+  .cbar.peak{background:var(--rust);}
+  .crowd-labels{display:flex;gap:6px;margin-top:10px;}
+  .crowd-labels span{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--concrete-mid);}
+
+  .stat-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .stat-mini .num{font-family:'Anton',sans-serif;font-size:1.7rem;color:var(--chalk);}
+  .stat-mini .lbl{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--concrete-mid);margin-top:6px;}
+
+  .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:36px;justify-content:space-between;}
+  .search-filters{display:flex;gap:10px;flex-wrap:wrap;flex:1;}
+  .search-box{position:relative;flex:1;min-width:220px;max-width:300px;}
+  .search-box input{width:100%;background:rgba(238,231,215,0.04);border:1px solid var(--line);color:var(--chalk);font-family:'Work Sans',sans-serif;font-size:0.88rem;padding:11px 14px;outline:none;}
+  .search-box input:focus{border-color:var(--plate-yellow);}
+  select.filter-select,input.filter-date{background:rgba(238,231,215,0.04);border:1px solid var(--line);color:var(--chalk);font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:11px 12px;outline:none;text-transform:uppercase;letter-spacing:0.04em;}
+  select.filter-select:focus,input.filter-date:focus{border-color:var(--plate-yellow);}
+
+  .data-table-wrap{margin-top:20px;border:1px solid var(--line);overflow-x:auto;}
+  table.data{width:100%;border-collapse:collapse;min-width:680px;}
+  table.data thead th{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(238,231,215,0.02);white-space:nowrap;}
+  table.data tbody td{padding:15px 18px;border-bottom:1px solid var(--line);font-size:0.86rem;color:var(--chalk);white-space:nowrap;}
+  table.data tbody tr:last-child td{border-bottom:none;}
+  table.data tbody tr:hover{background:rgba(238,231,215,0.02);}
+
+  .table-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--concrete-mid);flex-wrap:wrap;gap:10px;}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<nav class="appnav">
+  <div class="nav-inner">
+  <div class="brand"><span class="dot"></span>SONIER'S<span class="admin-tag">ADMIN</span></div>
+  <div class="links">
+    <a href="admin-homepage.html">Home</a>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-postings.html">Postings</a>
+    <a href="admin-manage-members.html">Manage Members</a>
+    <a href="admin-membership-history.html">Membership History</a>
+    <a href="admin-attendance-history.html" class="active">Attendance History</a>
+    <a href="landing.html" class="nav-btn">Log Out</a>
+  </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Check-in logs</div>
+    <h1>Attendance History</h1>
+    <p>Every check-in across the floor — filter by member or date to trace visit patterns or settle disputes.</p>
+  </div>
+
+  <div class="section">
+    <div class="split">
+      <div class="box">
+        <h3>Visits by hour — today</h3>
+        <div class="sub">31 total check-ins so far</div>
+        <div class="crowd-bars">
+          <div class="cbar" style="height:30%"></div><div class="cbar" style="height:25%"></div><div class="cbar low" style="height:18%"></div><div class="cbar low" style="height:15%"></div><div class="cbar low" style="height:16%"></div><div class="cbar low" style="height:20%"></div><div class="cbar" style="height:38%"></div><div class="cbar" style="height:55%"></div><div class="cbar peak" style="height:92%"></div><div class="cbar peak" style="height:100%"></div><div class="cbar peak" style="height:88%"></div><div class="cbar" style="height:60%"></div>
+        </div>
+        <div class="crowd-labels"><span>8A</span><span>9A</span><span>10A</span><span>11A</span><span>12P</span><span>1P</span><span>2P</span><span>3P</span><span>4P</span><span>5P</span><span>6P</span><span>7P</span></div>
+      </div>
+      <div class="box">
+        <h3>This week</h3>
+        <div class="sub">Jul 21 – Jul 27, 2026</div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini"><div class="num">198</div><div class="lbl">Total Visits</div></div>
+          <div class="stat-mini"><div class="num">28.3</div><div class="lbl">Avg / Day</div></div>
+          <div class="stat-mini"><div class="num">Sat</div><div class="lbl">Busiest Day</div></div>
+          <div class="stat-mini"><div class="num">64</div><div class="lbl">Unique Members</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-filters">
+      <div class="search-box"><input type="text" id="attSearch" placeholder="Search by member name or ID…" oninput="filterAttendance()"></div>
+      <input class="filter-date" type="text" id="dateFilter" placeholder="Filter by date e.g. JUL 27" oninput="filterAttendance()">
+      <select class="filter-select" id="planFilter" onchange="filterAttendance()">
+        <option value="">All Plans</option>
+        <option value="Monthly">Monthly Unlimited</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data" id="attTable">
+      <thead>
+        <tr><th>Date</th><th>Time</th><th>Member</th><th>Plan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Jul 27, 2026</td><td>9:12 AM</td><td>Mika Reyes (SFG-00103)</td><td>Monthly Unlimited</td></tr>
+        <tr><td>Jul 27, 2026</td><td>8:40 AM</td><td>Paolo Garcia (SFG-00189)</td><td>Monthly</td></tr>
+        <tr><td>Jul 27, 2026</td><td>8:05 AM</td><td>Juan Dela Cruz (SFG-00142)</td><td>Monthly Unlimited</td></tr>
+        <tr><td>Jul 26, 2026</td><td>5:48 PM</td><td>Anna Lopez (SFG-00098)</td><td>Monthly Unlimited</td></tr>
+        <tr><td>Jul 26, 2026</td><td>4:55 PM</td><td>Kevin Uy (SFG-00061)</td><td>Monthly</td></tr>
+        <tr><td>Jul 26, 2026</td><td>10:30 AM</td><td>Bea Villanueva (SFG-00204)</td><td>Monthly Unlimited</td></tr>
+        <tr><td>Jul 25, 2026</td><td>6:15 PM</td><td>Juan Dela Cruz (SFG-00142)</td><td>Monthly Unlimited</td></tr>
+        <tr><td>Jul 25, 2026</td><td>11:40 AM</td><td>Mika Reyes (SFG-00103)</td><td>Monthly Unlimited</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-foot"><span>Showing 8 of 198 visits this week</span><span>Prototype data — connect to database for live records</span></div>
+</div>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+
+<script>
+  function filterAttendance(){
+    const q = document.getElementById('attSearch').value.toLowerCase();
+    const dateQ = document.getElementById('dateFilter').value.toLowerCase();
+    const plan = document.getElementById('planFilter').value;
+    document.querySelectorAll('#attTable tbody tr').forEach(function(row){
+      const member = row.children[2].textContent.toLowerCase();
+      const rowDate = row.children[0].textContent.toLowerCase();
+      const rowPlan = row.children[3].textContent;
+      const matchesQ = !q || member.includes(q);
+      const matchesDate = !dateQ || rowDate.includes(dateQ);
+      const matchesPlan = !plan || rowPlan.indexOf(plan) !== -1;
+      row.style.display = (matchesQ && matchesDate && matchesPlan) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

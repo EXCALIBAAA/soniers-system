@@ -1,0 +1,64 @@
+# CodeIgniter 4 .gitignore
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Composer
+/vendor/
+composer.phar
+composer.lock
+
+# Node.js dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# CodeIgniter specific
+/writable/cache/*
+/writable/debugbar/*
+/writable/logs/*
+/writable/session/*
+/writable/uploads/*
+!/writable/cache/index.html
+!/writable/debugbar/index.html
+!/writable/logs/index.html
+!/writable/session/index.html
+!/writable/uploads/index.html
+
+# Database
+*.sqlite
+*.db
+
+# PHPUnit
+/phpunit.xml
+/.phpunit.result.cache
+/build/
+/tests/_support/_generated
+
+# Backup files
+*.bak
+*.orig
+*.rej
+*.tmp
+
+# Qodo and Kiro files (you may want to include these)
+# .qodo/
+# .kiro/

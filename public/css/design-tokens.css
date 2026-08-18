@@ -1,0 +1,98 @@
+/* =========================================================
+   DESIGN TOKENS - Sonier's Fitness Gym Design System
+   Version: 2.0
+   ========================================================= */
+
+:root {
+  /* ── COLORS ── */
+  --primary-900: #1a1814;        /* Darkest */
+  --primary-800: #26241f;        /* Main background */
+  --primary-700: #302d26;        /* Card backgrounds */
+  --primary-600: #3e3a31;        /* Hover states */
+  --primary-500: #4a4540;        /* Borders */
+  --primary-400: #726b5e;        /* Text muted */
+  --primary-300: #9a9186;        /* Text secondary */
+  --primary-200: #c8c1b4;        /* Text primary */
+  --primary-100: #eee7d7;        /* Text bright */
+  
+  --accent-500: #f0b429;         /* Yellow primary */
+  --accent-400: #f2c354;         /* Yellow light */
+  --accent-600: #d49f1f;         /* Yellow dark */
+  
+  --danger-500: #b6402e;         /* Error/danger */
+  --success-500: #2d7d32;        /* Success */
+  --warning-500: #f57c00;        /* Warning */
+  
+  /* ── SPACING ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 40px;
+  --space-5xl: 48px;
+  --space-6xl: 64px;
+  
+  /* ── TYPOGRAPHY ── */
+  --font-display: 'Anton', sans-serif;           /* Headers, brands */
+  --font-heading: 'Oswald', sans-serif;          /* Subheadings */
+  --font-body: 'Work Sans', sans-serif;          /* Body text */
+  --font-mono: 'JetBrains Mono', monospace;      /* Labels, code */
+  
+  --text-xs: 0.65rem;     /* 10.4px */
+  --text-sm: 0.72rem;     /* 11.5px */
+  --text-base: 0.85rem;   /* 13.6px */
+  --text-md: 0.95rem;     /* 15.2px */
+  --text-lg: 1.1rem;      /* 17.6px */
+  --text-xl: 1.3rem;      /* 20.8px */
+  --text-2xl: 1.6rem;     /* 25.6px */
+  --text-3xl: 2rem;       /* 32px */
+  --text-4xl: 2.4rem;     /* 38.4px */
+  
+  /* ── BORDERS & RADIUS ── */
+  --border-width: 1px;
+  --border-color: rgba(238, 231, 215, 0.14);
+  --border-color-strong: rgba(238, 231, 215, 0.25);
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  
+  /* ── SHADOWS ── */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4);
+  
+  /* ── LAYOUT ── */
+  --container-xs: 640px;
+  --container-sm: 768px;
+  --container-md: 1024px;
+  --container-lg: 1280px;
+  --container-xl: 1440px;
+  
+  /* ── Z-INDEX ── */
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-fixed: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-tooltip: 70;
+  
+  /* ── TRANSITIONS ── */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-base: 0.2s ease-in-out;
+  --transition-slow: 0.3s ease-in-out;
+}
+
+/* ── LEGACY VARIABLE MAPPING ── */
+:root {
+  --concrete-dark: var(--primary-800);
+  --concrete-mid: var(--primary-400);
+  --chalk: var(--primary-100);
+  --plate-yellow: var(--accent-500);
+  --rust: var(--danger-500);
+  --line: var(--border-color);
+}

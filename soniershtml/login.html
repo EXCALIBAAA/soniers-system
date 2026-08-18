@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — Sonier's Fitness Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete-dark:#26241f; --concrete-mid:#726b5e; --chalk:#eee7d7;
+    --plate-yellow:#f0b429; --rust:#b6402e; --line: rgba(238,231,215,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--concrete-dark);color:var(--chalk);font-family:'Work Sans',sans-serif;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.001s !important; transition-duration:0.001s !important;}}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;}
+  .texture{position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.05; mix-blend-mode:overlay;
+    background-image: radial-gradient(circle at 20% 30%, #fff 0.5px, transparent 0.5px), radial-gradient(circle at 70% 60%, #fff 0.5px, transparent 0.5px);
+    background-size: 3px 3px, 4px 4px;}
+  .bg-plates{position:fixed;inset:0;z-index:0;overflow:hidden;}
+  .bg-plate{position:absolute;border-radius:50%;border:10px solid rgba(238,231,215,0.04);opacity:0.6;}
+  .bg-plate.a{width:420px;height:420px;top:-140px;left:-140px;}
+  .bg-plate.b{width:320px;height:320px;bottom:-120px;right:-100px;border-color:rgba(240,180,41,0.06);}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#000;padding:18px 24px;}
+  nav .nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Anton',sans-serif;font-size:1.1rem;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;background:var(--plate-yellow);border-radius:50%;display:inline-block;}
+  .back-link{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--concrete-mid);border:1px solid rgba(238,231,215,0.3);padding:8px 16px;border-radius:1px;}
+  .back-link:hover{color:var(--chalk);border-color:var(--chalk);}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:80px 24px 60px;position:relative;z-index:2;}
+  .card{width:100%;max-width:400px;border:1px solid var(--line);background:rgba(38,36,31,0.6);padding:44px 36px;position:relative;}
+  .card::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:4px;background:var(--plate-yellow);}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--plate-yellow);}
+  .card h1{font-size:1.8rem;margin-top:12px;color:var(--chalk);}
+  .card .sub{margin-top:8px;font-size:0.88rem;color:var(--concrete-mid);line-height:1.5;}
+
+  form{margin-top:32px;display:flex;flex-direction:column;gap:20px;}
+  .field label{display:block;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--concrete-mid);margin-bottom:8px;}
+  .field input{
+    width:100%;background:rgba(238,231,215,0.04);border:1px solid var(--line);
+    color:var(--chalk);font-family:'Work Sans',sans-serif;font-size:0.95rem;
+    padding:13px 14px;outline:none;transition:border-color 0.2s, background 0.2s;
+  }
+  .field input:focus{border-color:var(--plate-yellow);background:rgba(238,231,215,0.07);}
+  .field input::placeholder{color:rgba(238,231,215,0.28);}
+  .row-between{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--concrete-mid);}
+  .row-between a:hover{color:var(--plate-yellow);}
+  .chk{display:flex;align-items:center;gap:8px;}
+  .chk input{accent-color:var(--plate-yellow);}
+
+  .btn{font-family:'JetBrains Mono',monospace;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;
+    padding:15px 26px;border:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--plate-yellow);color:var(--concrete-dark);font-weight:700;cursor:pointer;width:100%;transition:background 0.2s;}
+  .btn:hover{background:var(--chalk);}
+  .btn:disabled{opacity:0.7;cursor:default;}
+  .spinner{width:14px;height:14px;border:2px solid rgba(38,36,31,0.3);border-top-color:var(--concrete-dark);border-radius:50%;display:none;animation:spin 0.7s linear infinite;}
+  .btn.loading .spinner{display:inline-block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .divider{display:flex;align-items:center;gap:14px;margin-top:8px;}
+  .divider .line{flex:1;height:1px;background:var(--line);}
+  .divider span{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--concrete-mid);letter-spacing:0.1em;}
+
+  .foot-note{margin-top:26px;text-align:center;font-size:0.86rem;color:var(--concrete-mid);}
+  .foot-note a{color:var(--plate-yellow);text-decoration:underline;}
+
+  .error{display:none;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--rust);background:rgba(182,64,46,0.1);border:1px solid rgba(182,64,46,0.3);padding:10px 12px;}
+  .error.show{display:block;}
+
+  footer{padding:50px 0 40px;border-top:1px solid var(--line);}
+  footer .nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  footer .brand{font-size:1rem;}
+  footer .fine{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete-mid);letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+<div class="texture"></div>
+<div class="bg-plates"><div class="bg-plate a"></div><div class="bg-plate b"></div></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <a class="back-link" href="landing.html">← Back to site</a>
+  </div>
+</nav>
+
+<main>
+  <div class="card">
+    <div class="eyebrow">Member Access</div>
+    <h1>Log In</h1>
+    <p class="sub">Check your membership status, renewal date, and gym updates.</p>
+
+    <div id="formError" class="error">Enter both your username and password to continue.</div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Username or Email</label>
+        <input id="username" type="text" placeholder="e.g. juan.delacruz" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div class="row-between">
+        <label class="chk"><input type="checkbox" checked> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn" id="loginBtn">
+        <span class="spinner"></span><span class="btn-label">Log In</span>
+      </button>
+    </form>
+
+    <div class="divider"><div class="line"></div><span>NEW HERE</span><div class="line"></div></div>
+    <p class="foot-note">Sign up online or at the front desk. Already a member? <a href="homepage.html">Skip straight to your home page →</a></p>
+    <p class="foot-note">Staff? <a href="admin-homepage.html">Skip straight to the admin page →</a></p>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('formError');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    if(!u || !p){
+      err.classList.add('show');
+      return;
+    }
+    err.classList.remove('show');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    btn.querySelector('.btn-label').textContent = 'Signing in…';
+    setTimeout(function(){
+      window.location.href = 'homepage.html';
+    }, 700);
+  });
+</script>
+
+<footer class="site-footer" style="padding:18px 28px;border-top:1px solid var(--line);background:var(--concrete-dark);">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>SONIER'S</div>
+    <div class="fine">CAGAYAN DE ORO — © 2026 SONIER'S</div>
+  </div>
+</footer>
+</body>
+</html>
